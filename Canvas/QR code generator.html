@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator!</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .continer{
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(30, 143, 255, 0.753);
+        }
+        .generator{
+            border-radius: 12px;
+            padding: 12px;
+            background-color: floralwhite;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 450px;
+        }
+        #title{
+            text-align: center;
+            font-weight: 700;
+            font-size: 35px;
+        }
+        #deils{
+            text-align: center;
+            font-size: 20px;
+            font-weight: 300;
+            text-transform: capitalize;
+        }
+        #input{
+            outline: none;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 450;
+            width: 100%;
+            font-style: oblique;
+            background-color: floralwhite;
+            box-shadow: 10px 10px 8px 8px #333;
+            border-left: 1px dotted #333;
+            border-top: 1px dotted #333;
+        }
+        .inputs,form{
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            transform: translateX(-5px);
+        }
+        #input::placeholder{
+            font-size: 15px;
+            font-weight: 100;
+            color: #333;
+        }
+        #button{
+            outline: none;
+            border: none;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px;
+            color: white;
+            background-color: forestgreen;
+            width: 100%;
+            font-weight: 700;
+            font-size: 18px;
+            transform: translateX(-5px);
+            cursor: pointer;
+            border-radius: 8px;
+        }
+        .output{
+            border-radius: 15px;
+            box-shadow: 8px 5px 8px 5px  #555;
+            border-top: 1.5px solid #333;
+            border-left: 1.5px solid #333;
+            height: calc(auto + 25px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: .7s;
+            width: 100%;
+        }
+        #qrIMg{
+            max-width: calc(100% - 25px );
+        }
+    </style>
+</head>
+<body>
+    <div class="continer">
+        <div class="generator">
+            <legend >Created by Eyuel liyew <br> On 16/10/2015 E.C</legend>
+            <div class="titlerBar">
+                <h2 id="title">QR Code Generator App</h2>
+                <h5 id="deils">Enter any text or URL links....</h5>
+            </div>
+            <div class="inputs" style="margin-top: 15px;">
+                    <input type="text" id="input" style="transform: translateX(-12px);" placeholder="Text / URL links....">
+                    <button   id="button" style="transform: translateX(-19px);">Generate QR Code</button>
+            </div>
+            <div class="output" id="output" style="flex-direction: column;">
+              <h2 id="errInput" style="display: none; font-weight: 900;font-family: sans-serif;font-size: 20px;color: crimson;position: absolute;">Hmmm, Please input your URL or <br> Text to generate QR code!</h2>
+
+              <img src=""  height="200px" id="qrIMg">
+              <a href="#" id="downbtn" style="margin-top: 10px; padding: 15px;text-decoration: none;border-radius: 8px;background-color: rgb(60, 3, 14);color: white;font-weight: 400;font-size: 20px;" download>To download</a>
+            </div>
+        </div>
+    </div>
+    <script>
+
+
+        //code to download
+        const downloadBtn = document.getElementById("downbtn");
+
+        //else codes to generate
+        const
+                  btn = document.getElementById("button"),
+                  imgDisplay = document.getElementById("qrIMg"),
+                  inputVal = document.getElementById("input");
+   btn.addEventListener("click",function(){
+       imgDisplay.src=`https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${document.getElementById("input").value}`;
+        downloadBtn.setAttribute("download" , `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${document.getElementById("input").value}`)
+    })
+
+    //  if ( inputVal.value === " ") {
+    //      document.getElementById("errInput").style.display="block"
+
+    //  } else {
+    //      document.getElementById("errInput").style.display="block"
+  
+    //  }
+    </script>
+</body>
+</html>
+

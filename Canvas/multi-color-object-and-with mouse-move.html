@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <style>
+    *{
+      margin: 0;overflow: hidden;
+    }
+  </style>
+  <canvas></canvas>
+  <script>
+    const canvas = document.querySelector("canvas"),
+    ctx = canvas.getContext("2d");
+    canvas.width=innerWidth;
+    canvas.height=innerHeight;
+
+    var particlesCouter = 1400;
+    var particles = [];
+    var colorHUeAdder = 360/particlesCouter;
+    var mouse ={x:undefined,y:undefined};
+    var center = {x:canvas.width/2,y:canvas.height/2};
+    var angle = 0;
+    addEventListener("mousemove",(e)=>{
+      mouse.x = e.clientX - center.x;
+      mouse.y = e.clientY - center.y;
+      angle = Math.atan2(mouse.y,mouse.x);
+    })
+    class animationClass {
+      constructor (x,y,r,c,d){
+        this.x=x;
+        this.y=y;
+        this.r=r;
+        this.c=c;
+        this.d=d;
+      }
+      draw(){
+        ctx.beginPath();
+        ctx.fillStyle=this.c;
+        ctx.arc(this.x,this.y,this.r,0,Math.PI*2,true);
+        ctx.fill();
+            this.x = center.x + this.d * Math.cos(angle);
+            this.y = center.y + this.d * Math.sin(angle);
+      }
+    }
+    for (let h = 0; h < particlesCouter; h++) {
+      particles.push(
+      new animationClass(
+        canvas.width/2,
+        canvas.height/2,
+        10,
+        `hsl(${colorHUeAdder*h},50%,50%)`,
+        h
+      )
+      )
+    }
+   function animated(){
+    requestAnimationFrame(animated);
+    ctx.fillStyle="rgba(0,0,0,0.1)";
+    ctx.fillRect(0,0,innerWidth,innerHeight);
+    particles.forEach((e)=>{
+      e.draw();
+    })
+    }
+    animated();
+  </script>
+</body>
+</html>

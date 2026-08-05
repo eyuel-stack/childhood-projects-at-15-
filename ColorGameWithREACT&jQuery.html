@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <title>Color Game</title>
+<style>
+    *{
+        padding: 0;
+        margin: 0;
+    }
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+        overflow: hidden;
+        width: 100%;
+        background:linear-gradient(135deg,rgb(71, 123, 71),rgb(24, 98, 128)) ;
+    }
+    .continer{
+        height: 100vh;
+        width: 100%;
+        overflow: hidden;
+        justify-content: center;
+        align-items: center;
+        display: none;
+        flex-direction: column;
+        background:linear-gradient(135deg,rgb(71, 123, 71),rgb(24, 98, 128)) ;
+    }
+    .popUp{
+        width: 100%;
+        z-index: 9999;
+        max-width: 600px;
+        margin: 10px;
+        border-radius: 15px;
+        padding: 35px;
+        background-color: silver;
+        transition: .8s;
+        transform: scale(0);
+    }
+    #tt{
+        font-size: 65px;
+        text-align: center;
+    }
+    #txt{
+        text-align: center;
+        font-weight: 700;
+        font-size: 20px;
+        font-family:'Times New Roman', Times, serif;
+    }
+    #btnStart{
+        padding: 12px;
+        border: 0;
+        border-radius: 10px;
+        text-align: center;
+        display: block;
+        margin: 10px;
+        width: 100%;
+        cursor: pointer;
+        color: aliceblue;
+        font-size: 25px;
+        font-weight: 900;
+        background: linear-gradient( 135deg,#999,#333,#999);
+    }
+    #score{
+        text-align: center;
+    }
+    #Mygame{
+        display: none;
+    }
+    .demo{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        width: 400px;
+        border: 2px solid black;
+        background-color: silver;
+    }
+  .color,
+.color2,
+.color3,
+.color4,
+.color5,
+.color6,
+.color7,
+.color8,
+.color9,
+.color10{
+        width:100px;
+        height:100px;
+        cursor: pointer;
+        margin: 25px;
+    }
+    .color:not(#CorrectgameOne){
+        background-color: rgb(22, 70, 173);
+    }
+    #CorrectgameOne{
+        background-color: rgba(22, 70, 173,0.4);
+    }
+    /*two*/
+    .color2:not(#CorrectgameTwo){
+        background-color: rgb(45,62,78);
+    }
+    #CorrectgameTwo{
+        background-color: rgba(45,62,78,0.5);
+    }
+    /*3*/
+    .color3:not(#CorrectgameThree){
+        background-color: rgb(132,255,98);
+    }
+    #CorrectgameThree{
+        background-color: rgba(132,255,98,0.6);
+    }
+    /*4*/
+    .color4:not(#CorrectgameFour){
+        background-color: rgb(255,62,125);
+    }
+    #CorrectgameFour{
+        background-color: rgba(255,62,125,0.7);
+    }
+    /*5*/
+    .color5:not(#CorrectgameFive){
+        background-color: rgb(91, 88, 15);
+    }
+    #CorrectgameFive{
+        background-color: rgba(91, 88, 15,0.8);
+    }
+    /*6*/
+    .color6:not(#CorrectgameSix){
+        background-color: rgb(85, 17, 84);
+    }
+    #CorrectgameSix{
+        background-color: rgba(85, 17, 84,0.6);
+    }
+    /*7*/
+    .color7:not(#CorrectgameSeven){
+        background-color: rgba(124, 42, 7,0.5);
+    }
+    #CorrectgameSeven{
+        background-color: rgba(124, 42, 7,0.9);
+    }
+    /*8*/
+    .color8:not(#CorrectgameEight){
+        background-color: rgb(17, 105, 109,0.7);
+    }
+    #CorrectgameEight{
+        background-color: rgb(17, 105, 109);
+    }
+    /*9*/
+    .color9:not(#CorrectgameNine){
+        background-color: rgba(30, 109, 16, 0.675);
+    }
+    #CorrectgameNine{
+        background-color: rgb(30, 109, 16);
+    }
+    /*10*/
+    .color10:not(#CorrectgameTen){
+        background-color: rgba(169, 12, 44, 0.574);
+    }
+    #CorrectgameTen{
+        background-color:rgba(169, 12, 44, 0.774);
+    }
+    #score{
+        animation: scorer 3s ease-in-out 2s infinite ;
+    margin: 40px;
+    }
+    @keyframes scorer{
+        25%{
+            transform: scale(1.5);
+            transform:rotate(15deg);
+        }
+        50%{
+            transform: scale(1);
+            transform:rotate(-15deg);
+        }
+        75%{
+            transform: scale(1.5);
+            transform:rotate(15deg);
+        }
+        100%{
+            transform: scale(1);
+            transform:rotate(-15deg);
+        }
+    }
+    #try{
+        padding: 12px;
+        border-radius: 15px;
+        width: 100%;
+        cursor: pointer;
+        text-align: center;
+        border: none;
+        margin: 20px;
+        background-color: rgba(3, 18, 47, 0.333);
+        color: wheat;
+        font-size: 22px;
+        font-weight: 700;
+    }
+   
+</style>
+</head>
+<body>
+    <div class="popUp" id="alert">
+        <legend style="display: block;font-size: 19px;text-decoration: underline;text-align: center;">
+            This game created by Eyuel Liyew on 23/09/2015 E.C 
+        </legend>
+        <i><h1 id="tt">Color Game</h1></i>
+                              <hr>
+        <p id="txt">
+            This color game has four choices,<br>
+             out of which you can choose <br>
+             the one with different color 
+             to play the game.
+        </p>
+        <button id="btnStart">Play</button>
+    </div>
+
+    <div class="continer">
+ 
+        <div class="Game" id="Mygame">
+
+        </div>
+    </div>
+<script>
+    //The popup
+    setTimeout(() => {
+        document.getElementById("alert").style.transform="scale(1)";
+    }, 1000);
+    //The start Btn
+    document.getElementById("btnStart").addEventListener("click",()=>{
+        document.getElementById("alert").style.display="none";
+        document.querySelector(".continer").style.display="flex";
+    })
+    
+</script>
+<script type="text/babel">
+    //React and jQuery Script
+    
+    $("#btnStart").click(()=>{
+   function MyApp(){
+
+
+    //functiones
+    const [score, scoreset] = React.useState(0);
+//correct
+const CorrectFunction1 = () => {
+  scoreset(score + 1);
+  $('#gameOne').hide(1000);
+ $('#gameTwo').Show(1000);
+};
+
+const ErrorFunction1 = () => {
+    $('#gameOne').hide(1000);
+ $('#gameTwo').Show(1000);
+};
+//gametwo
+const CorrectFunction2 = () => {
+scoreset(score + 1);
+ $('#gameTwo').hide(1000);
+ $('#gameThree').Show(1000);
+   };
+// //error
+const ErrorFunction2 = () => {
+    $('#gameTwo').hide(1000);
+    $('#gameThree').Show(1000);
+};
+//3
+const CorrectFunction3 = () => {
+scoreset(score + 1);
+ $('#gameThree').hide(1000);
+ $('#gameFour').Show(1000);
+   };
+// //error
+const ErrorFunction3 = () => {
+    $('#gameThree').hide(1000);
+    $('#gameFour').Show(1000);
+};
+//4
+const CorrectFunction4 = () => {
+scoreset(score + 1);
+ $('#gameFour').hide(1000);
+ $('#gameFive').Show(1000);
+   };
+// //error
+const ErrorFunction4 = () => {
+    $('#gameFour').hide(1000);
+    $('#gameFive').Show(1000);
+};
+//5
+const CorrectFunction5 = () => {
+scoreset(score + 1);
+ $('#gameFive').hide(1000);
+ $('#gameSix').Show(1000);
+   };
+// //error
+const ErrorFunction5 = () => {
+    $('#gameFive').hide(1000);
+    $('#gameSix').Show(1000);
+};
+//6
+const CorrectFunction6 = () => {
+scoreset(score + 1);
+ $('#gameSix').hide(1000);
+ $('#gameSeven').Show(1000);
+   };
+// //error
+const ErrorFunction6 = () => {
+    $('#gameSix').hide(1000);
+    $('#gameSeven').Show(1000);
+};
+//7
+const CorrectFunction7 = () => {
+scoreset(score + 1);
+ $('#gameSeven').hide(1000);
+ $('#gameEight').Show(1000);
+   };
+// //error
+const ErrorFunction7 = () => {
+    $('#gameSeven').hide(1000);
+    $('#gameEight').Show(1000);
+};
+//8
+const CorrectFunction8 = () => {
+scoreset(score + 1);
+ $('#gameEight').hide(1000);
+ $('#gameNine').Show(1000);
+   };
+// //error
+const ErrorFunction8 = () => {
+    $('#gameEight').hide(1000);
+    $('#gameNine').Show(1000);
+};
+//9
+const CorrectFunction9 = () => {
+scoreset(score + 1);
+ $('#gameNine').hide(1000);
+ $('#gameTen').Show(1000);
+   };
+// //error
+const ErrorFunction9 = () => {
+    $('#gameNine').hide(1000);
+    $('#gameTen').Show(1000);
+};
+//10
+const CorrectFunction10 = () => {
+scoreset(score + 1);
+ $('#gameTen').hide(1000);
+ $('#gameThree').Show(1000);
+   };
+// //error
+const ErrorFunction10 = () => {
+    $('#gameTen').hide(1000);
+
+};
+const re = () =>{
+    location.reload()
+}
+    //retern
+    return (
+            <div>
+            <h1>Which color is different?</h1>
+            <h2 id="score">Your Score:- {score} /10</h2>
+            <button id="try" onClick={re}>Okay,Try again</button>
+          <div id="gameOne" className="demo">
+            <div id="ErrorgameOne" className="color" onClick={ErrorFunction1}></div>
+            <div id="ErrorgameOne" className="color" onClick={ErrorFunction1}></div>
+            <div id="CorrectgameOne" className="color" onClick={CorrectFunction1}></div>
+            <div id="ErrorgameOne" className="color" onClick={ErrorFunction1}></div>
+          </div>
+          <div id="gameTwo" className="demo">
+            <div id="CorrectgameTwo" className="color2" onClick={CorrectFunction2}></div>
+            <div id="ErrorgameTwo" className="color2" onClick={ErrorFunction2}></div>
+            <div id="ErrorgameTwo" className="color2" onClick={ErrorFunction2}></div>
+            <div id="ErrorgameTwo" className="color2" onClick={ErrorFunction2}></div>
+          </div>
+          <div id="gameThree" className="demo">
+            <div id="ErrorgameThree" className="color3" onClick={ErrorFunction3}></div>
+            <div id="ErrorgameThree" className="color3" onClick={ErrorFunction3}></div>
+            <div id="ErrorgameThree" className="color3" onClick={ErrorFunction3}></div>
+            <div id="CorrectgameThree" className="color3" onClick={CorrectFunction3}></div>
+          </div>
+          <div id="gameFour" className="demo">
+            <div id="CorrectgameFour" className="color4" onClick={CorrectFunction4}></div>
+            <div id="ErrorgameFour" className="color4" onClick={ErrorFunction4}></div>
+            <div id="ErrorgameFour" className="color4" onClick={ErrorFunction4}></div>
+            <div id="ErrorgameFour" className="color4" onClick={ErrorFunction4}></div>
+          </div>
+          <div id="gameFive" className="demo">
+            <div id="ErrorgameFive" className="color5" onClick={ErrorFunction5}></div>
+            <div id="ErrorgameFive" className="color5" onClick={ErrorFunction5}></div>
+            <div id="ErrorgameFive" className="color5" onClick={ErrorFunction5}></div>
+            <div id="CorrectgameFive" className="color5" onClick={CorrectFunction5}></div>
+          </div>
+          <div id="gameSix" className="demo">
+            <div id="ErrorgameSix" className="color6" onClick={ErrorFunction6}></div>
+            <div id="CorrectgameSix" className="color6" onClick={CorrectFunction6}></div>
+            <div id="ErrorgameSix" className="color6" onClick={ErrorFunction6}></div>
+            <div id="ErrorgameSix" className="color6" onClick={ErrorFunction6}></div>
+          </div>
+          <div id="gameSeven" className="demo">
+            <div id="ErrorgameSeven" className="color7" onClick={ErrorFunction7}></div>
+            <div id="ErrorgameSeven" className="color7" onClick={ErrorFunction7}></div>
+            <div id="ErrorgameSeven" className="color7" onClick={ErrorFunction7}></div>
+            <div id="CorrectgameSeven" className="color7" onClick={CorrectFunction7}></div>
+          </div>
+          <div id="gameEight" className="demo">
+            <div id="CorrectgameEight" className="color8" onClick={CorrectFunction8}></div>
+            <div id="ErrorgameEight" className="color8" onClick={ErrorFunction8}></div>
+            <div id="ErrorgameEight" className="color8" onClick={ErrorFunction8}></div>
+            <div id="ErrorgameEight" className="color8" onClick={ErrorFunction8}></div>
+          </div>
+          <div id="gameNine" className="demo">
+            <div id="ErrorgameNine" className="color9" onClick={ErrorFunction9}></div>
+            <div id="ErrorgameNine" className="color9" onClick={ErrorFunction9}></div>
+            <div id="CorrectgameNine" className="color9" onClick={CorrectFunction9}></div>
+            <div id="ErrorgameNine" className="color9" onClick={ErrorFunction9}></div>
+          </div>
+          <div id="gameTen" className="demo">
+            <div id="ErrorgameTen" className="color10" onClick={ErrorFunction10}></div>
+            <div id="CorrectgameTen" className="color10" onClick={CorrectFunction10}></div>
+            <div id="ErrorgameTen" className="color10" onClick={ErrorFunction10}></div>
+            <div id="ErrorgameTen" className="color10" onClick={ErrorFunction10}></div>
+          </div>
+
+          </div>
+        );
+   }
+        const Continer = document.querySelector(".continer"),
+                  Root = ReactDOM.createRoot(Continer);
+        Root.render(<MyApp/>);
+    })
+</script>
+</body>
+</html>

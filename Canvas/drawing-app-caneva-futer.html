@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing-App-With-Canvas</title>
+    <style>
+        *{
+            margin: 0;
+            overflow: hidden;
+
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #111;
+        }
+        canvas{
+            background-color: rgb(53, 46, 46);
+            
+        }
+        .welcome{
+            height: 100vh;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            color: white;
+            background: transparent;
+        }
+        .welcome h1{
+            font-size: 55px;
+            box-shadow: 15px 10px 15px 10px grey;
+            background: gray;
+            padding: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            border-radius: 15px;
+        }
+        .welcome h1 div{
+            font-size: 30px;
+            text-align: center;
+        }
+        #getstarted{
+            padding: 12px 50px;
+            border-radius: 8px;
+            outline: none;
+            border: none;
+            font-weight: 900;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 22px;
+            margin: 15px;
+            cursor: pointer;
+            background: rgb(46, 36, 114);
+            color: white;
+            transition: .7s;
+        }
+        #welcome{
+            opacity: 0;
+        }
+        #drawing{
+            display: none;
+        }
+        #drawing{
+            border-radius: 15px;
+            background-color: rgba(243, 226, 224, 0.886);
+            cursor:crosshair;
+        }
+        #op{
+            display: flex;
+            flex-direction: column;
+        }
+        #op button{
+            padding: 12px;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: white;
+            border-radius: 10px;
+            text-align: center;
+            margin: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div id="alert" style="z-index: 99999999;position: absolute;transform: scale(0);transition:all 0.4s; background-color: black;color: crimson;font-weight: 700;font-size: 18px;padding: 25px 25px;border-radius: 15px;"><h2>Are you sure to clear the picture ?</h2><div id="op"><button id="no" style="background: forestgreen;" onclick="no()">No!</button><button id="agree" onclick="clear()" style="background-color: crimson;">Yes,I'm Sure!</button></div></div>
+    <div id="popup" style="transition: .4s; margin-top: -100vh;transform: scale(0); display: flex;justify-content: center;align-items:center;flex-direction: column; position: absolute;width: 100%;max-width: 400px;border-radius: 15px;border: 2px solid black;min-height: 500px;background-color: #333;color: #fff;">
+<h2 style="text-align: center;margin-top: 15px;">Control the settinges</h2>
+<div style="display: flex;flex-direction: column;">
+    <span style="margin: 15px;">Drawer-color :-  <input type="color" name="" id="color"></span>
+    <span style="margin: 15px;">Background-color :-  <input type="color" name="" id="bgcolor"></span>
+    <script>
+        document.getElementById("bgcolor").addEventListener("change",()=>{
+        document.getElementById("drawing").style.background=`${document.getElementById("bgcolor").value}`;
+        })
+    </script>
+    <span style="margin: 15px;">Drawer-Size :-  <input type="range" min="1" max="25
+    " value="6" id="linewidth"> <output>50  <script>
+        setInterval(() => {
+            document.querySelector("output").innerHTML=document.getElementById("linewidth").value;
+        });
+    </script> </output>px</span>
+</div>
+<button id="clearall" onclick="clearall()" style="outline: none;padding: 15px 18px;border-radius: 8px;width:calc(100% - 50px);cursor: pointer;color: white;background: crimson;border: none;font-weight: 900;font-family: 'Times New Roman', Times, serif;font-size: 18px;margin-top: 25px;">Clear All</button>
+<button id="downloadBtn" onclick="downloadImg()" style="outline: none;padding: 15px 18px;border-radius: 8px;width:calc(100% - 50px);cursor: pointer;color: white;background:dodgerblue;border: none;font-weight: 900;font-family: 'Times New Roman', Times, serif;font-size: 18px;margin-top: 25px;">Download Image</button>
+    </div>
+    <canvas id="welcomepage"></canvas>
+    <div class="welcome" id="welcome" >
+        <h1 style="background-color: rgb(45, 74, 17);">Welcome to this page!
+            <div>
+                Canvas Drawing App
+                <legend style="font-size: 20px;font-weight: 200;">Created by Eyuel liyew on 19/10/2015 E.C</legend>
+            </div>
+            <button id="getstarted">Get Started</button>
+        </h1>
+    </div>
+    <button id="settinger" style="opacity: 0; color: aliceblue;background-color: forestgreen; position:absolute;top: 0;cursor: pointer; z-index: 99999;border-radius: 50%;padding:10px 15px;"><span id="txtscroll" style="font-weight: 999;font-size: 25px;"> ⏬ </span></button>
+    <canvas id="drawing"></canvas>
+    <div class="drawinghere">
+    </div>
+<script>
+    
+    const drawingCanvas = document.getElementById("drawing"),
+    settinger = document.getElementById("settinger"),
+              drawingctx = drawingCanvas.getContext("2d");
+        drawingCanvas.width = innerWidth - 50;
+        drawingCanvas.height = innerHeight - 50;
+let counterForSettinger = 0;
+settinger.addEventListener("click",function(){
+    counterForSettinger++;
+    if (counterForSettinger % 2 == 0) {
+        document.getElementById("txtscroll").innerHTML="⏬";
+        settinger.style.background = "forestgreen";
+        document.getElementById("popup").style.marginTop = "-100vh";
+        document.getElementById("popup").style.transform = "scale(0)";
+        drawingCanvas.style.cursor="crosshair"
+
+
+    }
+    else{
+        document.getElementById("txtscroll").innerHTML="✖"
+        settinger.style.background = "crimson"
+        document.getElementById("popup").style.marginTop = "0";
+        document.getElementById("popup").style.transform = "scale(1)";
+        drawingCanvas.style.cursor="none"
+    }
+})
+
+setTimeout(() => {
+    document.getElementById("welcome").style.opacity = 1;
+}, 9000);
+    document.getElementById("getstarted").addEventListener("click",function(){
+         canvas.style.display = "none";
+         settinger.style.opacity=1;
+         document.getElementById("welcome").style.display = "none";
+         drawingCanvas.style.display="block"
+    })
+
+    const canvas = document.getElementById("welcomepage"),
+              ctx = canvas.getContext("2d");
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    //get the offSet coords
+    canvas.addEventListener("click",function(e){
+         console.log(e.offsetX + ',' + e.offsetY)
+    })
+    //loading animation
+    let x = Math.random()*innerWidth;
+    let y = Math.random()*innerHeight;
+    let drx =40;
+    let dry= 40;
+    function loading(){
+        requestAnimationFrame(loading);
+        ctx.fillRect(x,y,40,40);
+        x += drx;
+        y += dry;
+        if(x + 40 > innerWidth ){drx = -drx}
+        if(x - 40 < 0){drx = Math.abs(-drx)}
+        if(y+ 40 > innerHeight ){dry = -dry}
+        if(y - 40< 0){dry = Math.abs(-dry)}
+    }
+    loading();
+    //drawing trueing 
+    let draw = false;
+let lastx = 0;
+let lasty = 0;
+ 
+ 
+
+drawingCanvas.addEventListener("mousedown", function(e) {
+  draw = true;
+  lastx = e.offsetX;
+  lasty = e.offsetY;
+});
+drawingCanvas.addEventListener("mousemove", function(e) {
+  if (draw == true) {
+    drawingctx.lineWidth =
+        document.querySelector("#linewidth").value;
+    drawingctx.strokeStyle =document.getElementById("color").value ;
+    drawingctx.beginPath();
+    drawingctx.moveTo(lastx, lasty);
+    drawingctx.lineTo(e.offsetX, e.offsetY);
+    drawingctx.stroke();
+    lastx = e.offsetX;
+    lasty = e.offsetY;
+  }
+});
+
+drawingCanvas.addEventListener("mouseup", function() {
+  draw = false;
+});
+
+function clearall(){
+    document.getElementById("alert").style.transform="scale(1)"
+}
+function no(){
+    document.getElementById("alert").style.transform="scale(0)"
+    // document.getElementById("popup").style.transform="scale(0)";
+    // counterForSettinger++
+}
+document.getElementById("agree").addEventListener("click",function(){
+    drawingctx.clearRect(0,0,innerWidth,innerHeight);
+    document.getElementById("alert").style.transform="scale(0)";
+    // document.getElementById("popup").style.transform="scale(0)";
+    // counterForSettinger++
+
+})
+const canvasvs = document.getElementById('drawing');
+const downloadBtn = document.getElementById('downloadBtn');
+
+downloadBtn.addEventListener('click', () => {
+  const dataUrl = canvasvs.toDataURL('image/png');
+  const link = document.createElement('a');
+  link.download = 'drawing-canvas-app.png';
+  link.href = dataUrl;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+});
+
+</script>
+</body>
+</html>

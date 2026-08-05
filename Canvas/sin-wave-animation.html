@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sine Wave</title>
+</head>
+<body>
+  <style>*{background: #121;overflow: hidden;margin: 0;}</style>
+  <canvas></canvas>
+  <script>
+    const canvas = document.querySelector("canvas"),
+    ctx = canvas.getContext("2d");
+    canvas.height=innerHeight
+    canvas.width=innerWidth
+function lineer(){
+ctx.beginPath();
+ctx.lineWidth=1;
+ctx.strokeStyle="white";
+ctx.moveTo(0,innerHeight/2);
+ctx.lineTo(innerWidth,innerHeight/2);
+ctx.stroke();
+}
+function lineery(){
+ctx.beginPath();
+ctx.lineWidth=1;
+ctx.strokeStyle="white";
+ctx.moveTo(innerWidth/2,0);
+ctx.lineTo(innerWidth/2,innerHeight);
+ctx.stroke();
+}
+    let waveSub = {
+      speed:2,
+      frequency:2,
+      ampluted:canvas.height/3,
+      colorHue:90
+    },loopcounter=0;
+
+    ctx.fillRect(0,0,innerWidth,innerHeight);
+    ctx.fillStyle="hsla(0,0%,0%,0.03)";
+    function animated(){
+      lineer();
+      lineery();
+requestAnimationFrame(animated);
+ctx.fillRect(0,0,innerWidth,innerHeight);
+ctx.beginPath();
+ctx.moveTo(0,canvas.width);
+ctx.strokeStyle=`hsl(${waveSub.colorHue},100%,50%)`;
+for (let s = 0; s < innerWidth; s++) {
+  ctx.lineTo(s,canvas.height/2 + Math.sin(s*waveSub.frequency/100 + loopcounter*waveSub.speed/100)*waveSub.ampluted)  
+}
+ctx.stroke();
+loopcounter++;
+waveSub.ampluted = Math.sin(loopcounter/180)*canvas.height/3
+waveSub.colorHue+=0.09;
+    }
+    animated();
+  </script>
+</body>
+</html>

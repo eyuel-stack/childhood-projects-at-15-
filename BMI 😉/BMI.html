@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>BMI Mesure app</title>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(65deg,springgreen,forestgreen);
+        }
+        .con{
+display: flex;
+flex-wrap: wrap;
+background: linear-gradient(65deg,rgb(27, 27, 27),forestgreen);
+opacity: 1;
+filter: grayscale(1);
+width: 500px;
+height: 400px;
+position: absolute;
+}
+legend{
+    color: aliceblue;
+    position: fixed;
+    margin-left: 15px;
+}
+h2{
+    color: whitesmoke;
+    background: black;
+    display: inline-block;
+    margin-top: 50px;
+    margin-left: 50px;
+    height: 35px;
+}
+#format{
+    color: white;
+    font-weight: 900;
+    font-size: 24px;
+    margin-left: 15px;
+}
+#weight-input:focus,#height-input:focus{
+    width: 200px;
+    transition: 0.4s;
+    background: black;
+    color: white;
+    caret-color: red;
+}
+#submit:active{
+    transform: translateY(8px);
+}
+#submit{
+    width: auto;
+    height: 40px;
+    position: absolute;
+    margin-top: 370px;
+    margin-left: 150px;
+    font-weight: 900;
+    font-size: 20px;
+    cursor: pointer;
+    background: linear-gradient(rgb(68, 138, 161),rgb(79, 79, 142));
+    color: aliceblue;
+}
+#weight-input,#height-input{
+    display: inline-block;
+    height: 25px;
+    margin-top: 20px;
+    margin-left: 10px;
+    width: 52px;
+    font-size: 18px;
+    font-weight: 800;
+    font-family:times;
+    color: white;
+}
+#resaltt{
+    margin-top: 330px;
+    font-size: 18px;
+    font-weight: 500;
+    font-family: 'Times New Roman', Times, serif;
+    margin-left: 15px;
+    position: absolute;
+}#resalt{
+    margin-top: 350px;
+    font-size: 18px;
+    font-weight: 500;
+    font-family: 'Times New Roman', Times, serif;
+    margin-left: 15px;
+    position:absolute ;
+}
+::placeholder{
+    color: aliceblue;
+}
+    </style>
+</head>
+<body>
+<div class="con">
+    <legend>18/07/2015 E.C <br>Set by:- Eyuel Liyew</legend>
+    <h2>Body Mass Index (BMI) mesure app</h2>
+<p id="format">Input your weight(in KG)</p><input type="text" id="weight-input" placeholder="Input Your weight....">
+<p id="format">Input your height(in M)</p><input type="text" id="height-input" placeholder="Input Your height....">
+<p id="resaltt" class="resalt" style="color: aliceblue;font-size: 20px;opacity: 1;"></p>
+<p id="resalt" class="resalt" style="color: aliceblue;font-size: 20px;"></p>
+<input type="submit" id="submit" value="Complet my BMI" onclick="resalt()">
+</div>
+
+
+<script>
+    function resalt(){
+        let demo;
+        var weight=document.getElementById('weight-input').value;
+        var height=document.getElementById('height-input').value;
+
+        const heightt=Number(document.getElementById('height-input').value);
+        const weightt=Number(document.getElementById('weight-input').value);
+        
+        const resalt=weight/(height*height);
+        document.getElementById('resaltt').innerHTML="Your BMI is almost="+' '+resalt.toFixed(3);
+        if (isNaN(weight)) {
+            document.getElementById('resalt').innerHTML="please input Numbers Olny!!";
+            document.getElementById('resaltt').style.display="none";
+        
+        }else if (isNaN(height)) {
+            document.getElementById('resalt').innerHTML="please input Numbers Olny!!";
+            document.getElementById('resaltt').style.display="none";
+        
+        }
+        else if (resalt<18.5) {
+            document.getElementById('resalt').innerHTML="You are Underweight";
+        }else if (resalt>=18.5,resalt<=24.9) {
+            document.getElementById('resalt').innerHTML="You are Healthy Weight";
+        }else if (resalt>24.9,resalt<=29.9) {
+            document.getElementById('resalt').innerHTML="You are OverWeight";
+        }else if (resalt>30) {
+            document.getElementById('resalt').innerHTML="You are Obesity";
+        } }
+</script>
+</body>
+</html>

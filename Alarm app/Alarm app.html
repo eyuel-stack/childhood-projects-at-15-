@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alarm App</title>
+  <style>*{
+    padding: 0;margin: 0;box-sizing:border-box;
+  }
+    .container{
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        align-items: center;justify-content: center;
+        flex-direction: column;
+        background-color:dodgerblue;
+    }h1{
+        font-weight: 900;
+        font-size: 55px;
+    }
+    .div{
+        flex-direction: column;display: flex;
+    }.divitems{
+padding: 12px;
+background-color: gainsboro;
+margin-top: 15px;
+    }
+    ::placeholder{
+        font-size: 15px;
+        font-weight: 700;
+    }button{
+padding: 8px;background-color: forestgreen;color: floralwhite;font-size: 18px;margin-top: 15px;  
+
+}img{
+  animation: eyu 3s ease-in-out infinite ;
+}@keyframes eyu{
+  0% { transform: translate(0, 0) rotate(0); }
+        10% { transform: translate(-10px, 0) rotate(-5deg); }
+        20% { transform: translate(10px, 0) rotate(5deg); }
+        30% { transform: translate(-10px, 0) rotate(-5deg); }
+        40% { transform: translate(10px, 0) rotate(5deg); }
+        50% { transform: translate(-10px, 0) rotate(-5deg); }
+        60% { transform: translate(10px, 0) rotate(5deg); }
+        70% { transform: translate(-10px, 0) rotate(-5deg); }
+        80% { transform: translate(10px, 0) rotate(5deg); }
+        90% { transform: translate(-10px, 0) rotate(-5deg); }
+        100% { transform: translate(0, 0) rotate(0); }
+  0% { transform: translate(0, 0) rotate(0); }
+        10% { transform: translate(-10px, 0) rotate(-5deg); }
+        20% { transform: translate(10px, 0) rotate(5deg); }
+        30% { transform: translate(-10px, 0) rotate(-5deg); }
+        40% { transform: translate(10px, 0) rotate(5deg); }
+        50% { transform: translate(-10px, 0) rotate(-5deg); }
+        60% { transform: translate(10px, 0) rotate(5deg); }
+        70% { transform: translate(-10px, 0) rotate(-5deg); }
+        80% { transform: translate(10px, 0) rotate(5deg); }
+        90% { transform: translate(-10px, 0) rotate(-5deg); }
+        100% { transform: translate(0, 0) rotate(0); }
+  0% { transform: translate(0, 0) rotate(0); }
+        10% { transform: translate(-10px, 0) rotate(-5deg); }
+        20% { transform: translate(10px, 0) rotate(5deg); }
+        30% { transform: translate(-10px, 0) rotate(-5deg); }
+        40% { transform: translate(10px, 0) rotate(5deg); }
+        50% { transform: translate(-10px, 0) rotate(-5deg); }
+        60% { transform: translate(10px, 0) rotate(5deg); }
+        70% { transform: translate(-10px, 0) rotate(-5deg); }
+        80% { transform: translate(10px, 0) rotate(5deg); }
+        90% { transform: translate(-10px, 0) rotate(-5deg); }
+        100% { transform: translate(0, 0) rotate(0); }
+ 0% { transform: translate(0, 0) rotate(0); }
+        10% { transform: translate(-10px, 0) rotate(-5deg); }
+        20% { transform: translate(10px, 0) rotate(5deg); }
+        30% { transform: translate(-10px, 0) rotate(-5deg); }
+        40% { transform: translate(10px, 0) rotate(5deg); }
+        50% { transform: translate(-10px, 0) rotate(-5deg); }
+        60% { transform: translate(10px, 0) rotate(5deg); }
+        70% { transform: translate(-10px, 0) rotate(-5deg); }
+        80% { transform: translate(10px, 0) rotate(5deg); }
+        90% { transform: translate(-10px, 0) rotate(-5deg); }
+        100% { transform: translate(0, 0) rotate(0); }
+}#helper{
+  position: absolute;
+  transform: scale(0);transition: 0.8s;
+  background-color: #000;color: aliceblue;
+  z-index: 99;
+}#amh,#eng{
+  font-family: 'Times New Roman', Times, serif;font-weight: 800;font-size: 18px;
+}
+  </style>
+</head>
+<body>
+  <div class="container" id="con" onclick="con()"> 
+<legend>SetBy:- Eyuel Liyew</legend>
+<legend>In 15/08/2015 E.C</legend>
+
+    <div id="helper">
+      <h2 style="display: flex;justify-content: space-between; font-size: 18px; text-align: center;background-color: black;color: aliceblue;">Help <span onclick="connm()" style="font-weight: 900;font-weight: 22px;">❌</span></h2> <span style="display: flex;align-items: center;justify-content: space-around;">
+      <div><input type="radio" onclick="amh()" name="amh" id="amhrd">አማርኛ</div>
+      <div><input type="radio" onclick="eng()"  name="amh" id="engrd">English</div>
+      </span>
+      <div id="amh" style="display: none;margin-left: 10px;">
+        ይህንን ቀላል ማንቂያ ለመጠቀም;-<br>
+        ፩, በመጀመሪያ እርስዎ እንዲያስታውስዎት ሚፈልጉበትን ሰዓት መወሰን ፣<br>
+        ፪, በመቀጠልም በርስዎ መሳሪያ ላይ ያለውን ሰዓት እና እርስዎ እንዲያ <br>
+        ስታውስዎት ሚፈልጉበትን ሰዓት መካከል ያለውን ልዩነት በማስላት በማ <br>
+        ስገብያ ቦታዎች ላይ በትክክል ማስገባት፣<br>
+        ፫, በመጨረሻም `to set` ሚለውን በመንካት መጠቀም ይችላሉ
+      </div>
+      <div id="eng" style="display: none;margin-left: 10px;">
+        
+To use this simple alarm:- <br>
+ 1, you can first determine the time you want 
+ to remind you,<br>
+ 2, then calculate the difference between the<br>
+  time on your device and the time you want to <br>
+  remind you,
+   enter it in the input fields,<br>
+3,  and finally tap 'to set'.
+
+      </div>
+    </div>
+    <h1>Alarm App</h1>
+    <img src="alarm2.jpg" width="110px" height="100px">
+    <div class="div">
+      <input  class="divitems"   type="number" placeholder="Input here Your hour" id="hor">
+      <input  class="divitems"   type="number" placeholder="Input here Your Minute" id="min">
+      <button class="divbtn"  id="btn" onclick="set()">To set</button>
+      <input type="submit" onclick="hel()" style="margin-top: 15px;padding: 5px;background: #000;color: white;" id="help" value="HELP">
+    </div>
+  </div>
+  <script>
+hel=()=>{document.getElementById('helper').style.transform='scale(1)'}
+amh=()=>{document.getElementById('amh').style.display='inline-block';
+document.getElementById('eng').style.display='none';
+}
+connm=()=>{
+  document.getElementById('helper').style.transform='scale(0)'
+}
+eng=()=>{document.getElementById('eng').style.display='inline-block'
+;document.getElementById('amh').style.display='none';}
+
+    var alarmWav = new Audio('police-operation-siren-144229.mp3');
+
+const btn=document.getElementById('btn');
+    
+    function set() {
+      const hor = document.getElementById('hor').value;
+      const min = document.getElementById('min').value;
+      const totalMilliseconds = (parseInt(hor) * 60 * 60 * 1000) + (parseInt(min) * 60 * 1000);
+      // const t = (parseInt(totalMilliseconds)-Date.now());
+
+      if (Number(hor),Number(min)) {
+          alert('your alarm time is set successful !!')
+        }
+
+      setTimeout(() => {
+        alarmWav.play();
+      }, totalMilliseconds);
+    }
+  </script>
+</body>
+</html>

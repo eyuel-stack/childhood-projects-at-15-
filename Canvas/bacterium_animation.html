@@ -1,0 +1,53 @@
+<style>
+    * {
+        margin: 0;
+    }
+</style>
+<canvas></canvas>
+<script>
+    const canvas = document.querySelector("canvas"),
+        ctx = canvas.getContext("2d");
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+
+    let bacteriumStorage = [],
+        bacteriumCount = 1000;
+
+    function bacteria(x, y, c, idx) {
+        this.x = x;
+        this.y = y;
+        this.r = 5;
+        this.c = c;
+        this.idx = idx;
+        this.radian = 0;
+        this.velocity = 0.05;
+        this.drawFn = function () {
+            ctx.beginPath();
+            ctx.fillStyle = this.c;
+            ctx.arc(this.x, this.y, this.r, 0, 360, false);
+            ctx.fill();
+            this.radian += this.velocity;
+            this.x += 1/(Math.cos(this.radian * this.idx) * 10);
+            this.y += 1/(Math.tan(this.radian * this.idx) * 10);
+        }
+    }
+
+    for (let i = 0; i < bacteriumCount; i++) {
+        bacteriumStorage.push(
+            new bacteria(canvas.width / 2, canvas.height / 2, "grey", i),
+        )
+    }
+
+    function animation() {
+        requestAnimationFrame(animation);
+        ctx.fillStyle = "rgba(0,0,0,1)";
+        ctx.fillRect(0, 0, innerWidth, innerHeight);
+        bacteriumStorage.forEach((e) => {
+            e.drawFn();
+        })
+        ctx.font = "35px verdana";
+        ctx.fillStyle = "white";
+        ctx.fillText("Bacterium Reproduction Animation",(canvas.width / 2)-canvas.width/4, 45);
+    }
+    animation();
+</script>

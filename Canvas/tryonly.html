@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <canvas></canvas>
+    <script>
+        const canavs = document.querySelector("canvas"),
+        ctx = canavs.getContext("2d");
+        canavs.width = innerWidth;
+        canavs.height = innerHeight;
+var mouse = {
+    x:undefined,
+    y:undefined
+}
+
+        function reactFunc(x,y,w,h){
+            this.x=x;
+            this.y=y;
+            this.w=w;
+            this.h=h;
+            this.draw = function(){
+                ctx.fillStyle="blue";
+                ctx.fillRect(this.x,this.y,this.w,this.h);
+            }
+        }
+        function arcFunc(x,y,r){
+            this.x=x;
+            this.y=y;
+            this.r=r;
+            this.draw = function(){
+                ctx.beginPath();
+                ctx.fillStyle="crimson";
+                ctx.arc(this.x,this.y,this.r,0,360,false);
+                ctx.fill();
+            }
+        }
+        function RectCircleColliding(rect,circle){
+ var dx=Math.abs(circle.x-(rect.x+rect.width/2));
+ var dy=Math.abs(circle.y-(rect.y+rect.height/2));
+ if( dx > circle.radius+rect.width/2 ){ return(false); }
+ if( dy > circle.radius+rect.height/2 ){ return(false); }
+ if( dx <= rect.width ){ return(true); }
+ if( dy <= rect.height ){ return(true); }
+ var dx=dx-rect.width;
+ var dy=dy-rect.height
+ return(dx*dx+dy*dy<=circle.radius*circle.radius);
+}
+
+
+        ctx.clearRect(0,0,innerWidth,innerHeight)
+
+        const newReactangle = new reactFunc(canavs.width/2,canavs.height/2,250,30);
+        newReactangle.draw();
+        
+        addEventListener("mousemove",e=>{
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+    const newArc = new arcFunc(mouse.x,mouse.y,30);
+    newArc.draw();
+
+    if (RectCircleColliding(newReactangle,newArc)) {
+        alert("alright")
+    }
+})
+
+    </script>
+</body>
+</html>

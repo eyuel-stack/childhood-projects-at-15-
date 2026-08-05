@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Note App</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+    }
+
+    .continer,
+    body {
+      width: 100%;
+      background: forestgreen;
+      min-height: 100vh;
+    }
+
+    h1,
+    h1 p {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 75px;
+      color: white;
+      font-weight: 800;
+    }
+
+    h1 p {
+      color: deepskyblue;
+      margin-right: 25px;
+    }
+
+    #btn-create {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      outline: 0;
+      border-radius: 45px;
+      color: white;
+      background: linear-gradient(135deg, orangered, black);
+      padding: 15px;
+      position: absolute;
+      left: 15%;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    h3 {
+      margin-right: 15px;
+      border: 2px solid white;
+      border-radius: 50%;
+      padding: 5px;
+    }
+
+    .div-note {
+      left: 15%;
+      margin-left: 20px;
+    }
+
+    #notes-space {
+      caret-color: dodgerblue;
+      text-transform: capitalize;
+      height: 170px;
+      max-width: 500px;
+      width: 100%;
+      border-radius: 10px;
+      font-weight: 560;
+      position: relative;
+      color: white;
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 25px;
+      box-shadow: 10px 10px 10px 10px #333;
+    }
+
+    #delete {
+      color: crimson;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      border: 2px solid black;
+      border-radius: 15px;
+      padding: 5px;
+      animation: delete 3s linear infinite;
+      opacity: 0;
+      display: inline-block;
+      margin-top: 100px;
+    }
+
+    @keyframes delete {
+      0% {
+        text-shadow: none;
+      }
+
+      25% {
+        text-shadow: 1px 1px crimson;
+      }
+
+      50% {
+        text-shadow: none;
+      }
+
+      75% {
+        text-shadow: 1px 1px crimson;
+      }
+
+      100% {
+        text-shadow: none;
+      }
+    }
+
+    #others {
+      display: inline-flex;
+      flex-direction: column;
+    }
+
+    .performance {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bgcolor,
+    .txtColor,
+    .fontSize,
+    .fontFmy {
+      display: flex;
+      margin-right: 15px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    legend {
+      color: #fff;
+      margin-right: 10px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="continer">
+    <h1>
+      <p>&#x1F4DD;</p> Note App
+    </h1>
+    <form>
+      <div class="performance">
+        <div class="bgcolor">
+          <legend>Color for background color</legend>
+          <input checked type="color" id="bgColor" value="white">
+        </div>
+        <div class="txtColor">
+          <legend>Color for text color</legend>
+          <input type="color" id="txtColor" value="black">
+        </div>
+        <div class="fontSize">
+          <legend>Font Size</legend>
+          <input type="number" max="30" min="12" value="16" id="fontSize" required>
+        </div>
+        <div class="fontFmy">
+          <legend>Font Family</legend>
+          <select id="fontFy">
+            <option value="none">Default</option>
+            <option value="cursive">cursive</option>
+            <option value="'Times New Roman', Times, serif">'Times New Roman', Times, serif</option>
+            <option value="sans-serif">sans-serif</option>
+            <option value="monospace">monospace</option>
+          </select>
+        </div>
+      </div>
+      <div id="others">
+        <input type="submit" id="btn-create" value="➕  Add note space">
+        <button id="delete" onclick="lastRemoving(this)"></button>
+      </div>
+    </form>
+    <div class="div-note" id="div-note"></div>
+  </div>
+  <script>
+
+
+
+
+    const btnCreate = document.getElementById("btn-create");
+    const divNote = document.getElementById("div-note");
+    const deleteBtn = document.querySelector("#delete");
+
+    // Read the notes array from localStorage when the page loads
+    window.addEventListener("load", () => {
+      const notes = JSON.parse(localStorage.getItem("notes")) || [];
+      notes.forEach((note) => {
+        const createdP = createNewNoteElement(note);
+        divNote.appendChild(createdP);
+      });
+      if (notes.length > 0) {
+        deleteBtn.style.opacity = "1";
+      }
+    });
+    deleteBtn.innerHTML = `❌ Delete The Last`;
+
+    btnCreate.addEventListener("click", () => {
+      deleteBtn.style.opacity = 1;
+
+      const createdP = createNewNoteElement("");
+      divNote.appendChild(createdP);
+
+      const notes = JSON.parse(localStorage.getItem("notes")) || [];
+      notes.push("");
+      localStorage.setItem("notes", JSON.stringify(notes));
+    });
+
+    function createNewNoteElement(value) {
+      const createdP = document.createElement("div");
+      createdP.setAttribute("contenteditable", "true");
+      createdP.id = "notes-space";
+      const Time = new Date();
+      createdP.innerHTML = `<strong style='color:salmon;font-size:22px;'> created on the : ${Time.toLocaleDateString()} ||  ${Time.toLocaleTimeString()}</strong>` + '<hr>' + '<br>' + ' ' + value;
+
+
+
+      const bgColor = document.getElementById('bgColor');
+      const txtColor = document.getElementById('txtColor');
+      const fontSize = document.getElementById('fontSize');
+      const fontFy = document.getElementById('fontFy');
+
+      bgColor.addEventListener('input', () => {
+        createdP.style.backgroundColor = bgColor.value;
+      });
+
+      txtColor.addEventListener('input', () => {
+        createdP.style.color = txtColor.value;
+      });
+
+      fontSize.addEventListener('input', () => {
+        createdP.style.fontSize = fontSize.value + 'px';
+      });
+
+      fontFy.addEventListener('input', () => {
+        createdP.style.fontFamily = fontFy.value;
+      });
+
+      createdP.addEventListener("input", () => {
+        const notes = [];
+        for (let i = 0; i < divNote.children.length; i++) {
+          notes.push(divNote.children[i].innerHTML);
+        }
+        localStorage.setItem("notes", JSON.stringify(notes));
+      });
+
+      return createdP;
+    }
+    deleteBtn.addEventListener("click", () => {
+      const notes = JSON.parse(localStorage.getItem("notes")) || [];
+      if (notes.length > 0) {
+        divNote.removeChild(divNote.lastChild);
+        notes.pop();
+        localStorage.setItem("notes", JSON.stringify(notes));
+
+      }
+    });
+
+    function lastRemoving(t) {
+      t.style.backgroundColor = "crimson";
+      t.style.color = "white";
+
+      divNote
+    }
+  </script>
+</body>
+
+</html>

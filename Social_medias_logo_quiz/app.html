@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="app.css">
+    <script src="./app.js"></script>
+</head>
+
+<body>
+    <div class="continer">
+        <div class="app">
+            <h1>Social Media Logo Quiz</h1>
+            <h2 class="score">Your Score :- <output>00</output></h2>
+            <div class="logo_continer"></div>
+            <div class="choose_btns_continer">
+                <button id="btnOne" class="chooses">Choose_Btns</button>
+                <button id="btnTwo" class="chooses">Choose_Btns</button>
+                <button id="btnThree" class="chooses">Choose_Btns</button>
+                <button id="btnFour" class="chooses">Choose_Btns</button>
+            </div>
+            <div class="next_btn_continer">
+                <button class="next" id="nextBtn">Next</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        const nextBtn = document.getElementById("nextBtn"),
+            btnOne = document.getElementById("btnOne"),
+            btnTwo = document.getElementById("btnTwo"),
+            btnThree = document.getElementById("btnThree"),
+            btnFour = document.getElementById("btnFour"),
+            logoImgs = document.getElementById("logoImgs");
+        let counterIndex = -1;
+        let score = 0
+        const quizArray = [
+            {
+                imgUrl: "https://img.icons8.com/?size=512&id=118497&format=png",
+                btn1: "Facebook",
+                btn2: "YouTube",
+                btn3: "WhatsApp",
+                btn4: "Instagram",
+                correct: "Facebook"
+            },
+            // 2
+            {
+                imgUrl: "https://img.icons8.com/?size=512&id=20419&format=png",
+                btn1: "TikTok",
+                btn2: "WeChat",
+                btn3: "LinkedIn",
+                btn4: "Facebook Messenger",
+                correct: "Facebook Messenger"
+            },
+            // 3
+            {
+                imgUrl: "https://img.icons8.com/?size=512&id=32323&format=png",
+                btn1: "Instagram",
+                btn2: "Facebook",
+                btn3: "Twitter",
+                btn4: "Spotify",
+                correct: "Instagram"
+            },
+            // 4
+            {
+                imgUrl: "https://img.icons8.com/?size=512&id=16713&format=png",
+                btn1: "Quora",
+                btn2: "Clubhouses",
+                btn3: "whatsapp",
+                btn4: "Telegram",
+                correct: "whatsapp"
+            },
+            // 5
+            {
+                imgUrl: "https://img.icons8.com/?size=512&id=63676&format=png",
+                btn1: "WeChat",
+                btn2: "LinkedIn",
+                btn3: "Pinterest",
+                btn4: "Snapchat",
+                correct: "Pinterest"
+            },
+            // 6
+            {
+                imgUrl: "https://img.icons8.com/?size=1x&id=13930&format=png",
+                btn1: "Reddit",
+                btn2: "LinkedIn",
+                btn3: "Tumblr",
+                btn4: "Quora",
+                correct: "LinkedIn"
+            },
+            // 7
+            {
+                imgUrl: "https://img.icons8.com/?size=1x&id=13963&format=png",
+                btn1: "Discord",
+                btn2: "Twitter",
+                btn3: "Vine",
+                btn4: "Flickr",
+                correct: "Twitter"
+            },
+            // 8
+            {
+                imgUrl: "https://cdn4.iconfinder.com/data/icons/social-media-flat-7/64/Social-media_Tiktok-64.png",
+                btn1: "WeChat",
+                btn2: "LinkedIn",
+                btn3: "TikTok",
+                btn4: "Snapchat",
+                correct: "TikTok"
+            },
+            // 9
+            {
+                imgUrl: "https://cdn4.iconfinder.com/data/icons/social-media-flat-7/64/Social-media_Snapchat-64.png",
+                btn1: "Snapchat",
+                btn2: "Discord",
+                btn3: "Reddit",
+                btn4: "Tumblr",
+                correct: "Snapchat"
+            },
+            // 10
+            {
+                imgUrl: "https://cdn3.iconfinder.com/data/icons/social-media-2169/24/social_media_social_media_logo_spotify-64.png",
+                btn1: "Douyin",
+                btn2: "Zhihu",
+                btn3: "Flickr",
+                btn4: "Spotify",
+                correct: "Spotify"
+            },
+        ]
+        const createdImg = document.createElement("img");
+        createdImg.src = "data:image/jpeg;base64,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"
+        createdImg.style.border = "4px solid black"
+        nextBtn.addEventListener("click", () => {
+            counterIndex++
+            createdImg.src = quizArray[counterIndex].imgUrl
+            btnOne.innerHTML = quizArray[counterIndex].btn1
+            btnTwo.innerHTML = quizArray[counterIndex].btn2
+            btnThree.innerHTML = quizArray[counterIndex].btn3
+            btnFour.innerHTML = quizArray[counterIndex].btn4
+
+            const allChooses = document.querySelectorAll(".chooses");
+            for (let i = 0; i < allChooses.length; i++) {
+                allChooses[i].addEventListener("click", (e) => {
+                    const parentNode = e.target
+                    if (e.target.innerHTML == quizArray[counterIndex].correct) {
+                        parentNode.classList.add("correct")
+                        parentNode.disabled=true
+                        if (parentNode.classList.contains("correct")) {
+                            score += 1
+                            document.querySelector("output").innerHTML = score
+                        }
+                    } else {
+                        parentNode.classList.add("incorrect")
+                        parentNode.disabled=true
+                    }
+                    setTimeout(() => {
+                        parentNode.classList.remove("correct")
+                        parentNode.classList.remove("incorrect")
+                    }, 2000)
+                })
+            }
+
+        })
+        document.querySelector(".logo_continer").appendChild(createdImg)
+
+    </script>
+</body>
+
+</html>

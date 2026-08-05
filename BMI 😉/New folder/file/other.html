@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+           background-color: thistle;
+            align-items: center;
+            height: 100vh;
+            display: flex;
+        }*{
+            padding: 0px;
+            margin: 0px;
+        }
+    </style>
+</head>
+<body>
+    <legend style="color: aliceblue;position: fixed;margin-top:550px ;font-size: 18px;font-weight: 800;">set by:Eyuel Liyew </legend>
+    <legend style=" color: aliceblue;position: fixed;margin-top:500px ;font-size: 18px;font-weight: 800;">In 29/07/2015 E.C</legend>
+
+    <div class="con" style="background:url('amaz_book.jpg');background-repeat: no-repeat;background-attachment: fixed;background-size: cover; border: 1px dotted black; width: 700px;height: 100%;display: flex;align-items: center;justify-content: center;">
+    <h1 style="text-align: center;text-decoration: underline;color:crimson;font-size: 38px;position: fixed;margin-bottom: 500px;">ምርጥ የአማርኛ ጥቅሶች አመንጪ መተግበሪያ</h1>
+        
+        <h1 id="psted" style="display: flex;justify-content: center; height: 195px;border: 1px dotted springgreen; color: aliceblue; overflow: hidden;font-size: 22px;">
+
+    </h1>
+       <button id="btn" onclick="gen()" style="background-color:rgb(12,54, 81);cursor: pointer;display: inline-block; color: aliceblue;width: 80%;font-size: 28px;">አዲስ አባባሎችን ለማግኘት</button></div>
+<script>
+    function gen() {
+        const ababal=[
+                              ' በዚች ምድር ሁለት ዓይነት ሰዎች አሉ።ለሰዎች ሲሉ እየሞቱ የሚኖሩ እና ለራሳችው ሲሉ እየገደሉ የሚኖሩ ናቸው። <br><br><br><br>',
+                              'ቆንጆ ሰው ሁሉ ጥሩ ሰው ላይሆን ይቸላል ጥሩ ሰው ግን ሁሌም ቆንጆ ነው። <br><br><br><br><br><br>',
+                              'ውሸት እና ተንኮል አኗኗርን ብቻ ሳይሆን አሟሟትንም ያበላሻሉ። <br><br><br><br><br><br><br>',
+                              'የውሸት ክሚወድህ ሰው የእውነት የሚጠላህ ሰው ይሻላል።<br><br><br><br><br><br>',
+                              'ሁሉን ነገር መጠራጠር ከንቱ ቢሆንም፣ሁሉንም ነገር አምኖ መቀበል ግን የበለጠ ከንቱነት ነው።<br><br><br><br><br><br>',
+                              'ችግር እውነተኛን ጓደኛን መለያ መርጥ ወንፊት ናት።<br><br><br><br><br><br>',
+                              'መሞት እንዳለ አስብና መኖር ጀምር!!<br><br><br><br><br><br>',
+                              'የሚረዳህ ባይኖርም ታማኝነትህ ለህሊናህና ለአንተ ይሁን።<br><br><br><br><br><br>',
+                              'ሰዎች አንተን ከዋላህ ሁነው ስለአንተ ያማሉ<br>በርግጥም አትጠራጠር እነሱ ከአንተ በኋላ ናችው!።<br><br><br><br><br><br>',
+                              'እውነት እንዳዎሯት ሳትሆን እንደኖሯት ናት።<br><br><br><br><br><br>',
+                              'ለመልካምነት ትክክለኛ ከፋዩ ሰው ሳይሆን ህሊና ነው።<br><br><br><br><br><br>',
+                              'ውጤቱን ለመለወጥ መክንያቱን ለውጥ።<br><br><br><br><br><br>',
+                              'የአለፈ ታሪክህ እያንኳኳ ክፈትልኝ ቢልህ እንዳትከፍትለት!<br>ምክንያቱም ምንም አዲስ ነገር አይነግርህም!!።<br><br><br><br><br><br>',
+                              'ጥንካሬ የምናገኘው ክብደት በማንሳት ሳይሆን ገፍተው ሲጥሉን እራስን በማንሳት ነው።!<br><br><br><br><br><br>',
+                              'የሚወደን ሰው እና ጤና ይመሳሰላሉ ሁለቱንም ጥቅማችውን ይበልጥ የምንረዳው ስናጣችው ነው!!<br><br><br><br><br><br>',
+                              'ወጥን ካለ ዘይት <br>ቡናን ካለስኳር <br>ቧንቧን ካለዉሀ <br>መጠቀም ያስለመድከን መንግስታችን ሆይ <br> እባክህ ያለካርድ ኢንተርኔት .... መጠቀምም አስለምደን 😄😜!!<br><br><br><br><br><br>',
+                              'ሰውን መጉዳት ጠጠር በባሀር ውስጥ እንደመወርወር ታህል ቀላል ሊሆን ይችላል፣ <br> ክባዱ ነገር ግን ጠጠሩ ምን ታህል ጠልቆ እንደሚገባ ማወቅ ነው!!<br><br><br><br><br><br>',
+                              'ሳንቲም ብዙ ድምጽ ያሰማል የወረቀት ገንዘብ ግን ምንም ድምጽ አያሰማም<br> ስለዚህም ዝምታህ ሲበዛ ዋጋህ እየጨመረ ነው ብዙ ከጮክ ግን ዋጋህ እየቀነሰ ነው!!<br><br><br><br><br><br>',
+                              'ጨለማን ጨለማ አይገልጠውም፣ብርሀን እንጂ።<br>ጥላቻንም ጥላቻ አያጥፋውም፣ፍቅር እንጂ።ስለዚህ ወዳጄ <br>ክፋትን በክፋት ለማጥፋት እንዳትሞክር!!።<br><br><br><br><br><br>',
+                              'ህልምህን መገንባት ካልቻክ ህልማቸውን እንድትገነባላቸው<br> ለሚፈልጉ ሌሎች ሰዎች ቅጥረኛ ትሆናለህ !!<br><br><br><br><br><br>',
+                            ]
+    document.getElementById('psted').innerHTML=ababal.sort(function(){return 0.5-Math.random()})
+}
+</script>
+</body>
+</html>

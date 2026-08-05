@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <style>
+        * {
+            margin: 0;
+            overflow: hidden;
+        }
+
+        body {
+            background: silver;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        canvas {
+            box-shadow: #111 25px 15px 55px;
+            border-radius: 10px;
+        }
+
+        .gameOver {
+            display: none;
+            width: 400px;
+            height: 400px;
+            background-color: #111;
+            color: #fff;
+            border-radius: 14px;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        h2 {
+            font-family: verdana;
+            font-weight: 400;
+            font-size: 33px;
+        }
+
+        button {
+            padding: 8px 14px;
+            border-radius: 10px;
+            color: black;
+            margin: 25px 0;
+            font-family: verdana;
+            font-size: 21px;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        h3 {
+            margin: 15px 2px;
+            font-family: verdana;
+            font-weight: 300;
+            font-size: 26px;
+        }
+
+        legend {
+            font-family: times;
+            font-size: 22px;
+            margin: 15px 0;
+            text-decoration: wavy;
+            text-decoration-line: underline;
+        }
+
+        .range {
+            margin: 12px 0;
+            background-color: #111;
+            width: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 0;
+            color: white;
+        }
+
+        span {
+            color: #fff;
+            margin: 0 15px;
+            font-family: times;
+            font-size: 23px;
+        }
+
+        output {
+            margin: 0 20px;
+            font-family: verdana;
+            font-size: 20px;
+        }
+    </style>
+    <h1>Snake Game</h1>
+    <canvas width="400" height="400"></canvas>
+    <div class="range">
+        <span>Level :</span>
+        <input type="range" step="5" value="5" max="10" min="0" id="range">
+        <output>Meduim</output>
+    </div>
+    <div class="gameOver">
+        <legend>Created by Eyuel Liyew (08/12/2015)</legend>
+        <h2>Game_Over</h2>
+        <h3>Your score is :- 000</h3>
+        <button onclick="location.reload()">Play Again!</button>
+    </div>
+    <script>
+        const canvas = document.querySelector("canvas"),
+            ctx = canvas.getContext("2d");
+        var
+            speed = 7,
+            titleCounter = 20,
+            titleSize = canvas.width / titleCounter - 2,
+            headX = 10,
+            headY = 10,
+            foodX = 5,
+            foodY = 5,
+            xVelocity = 0,
+            yVelocity = 0,
+            snakePartsStore = [],
+            taillength = 2,
+            score = 0
+            ;
+
+        setInterval(() => {
+            if (document.getElementById("range").value == 0) {
+                speed = 2
+                document.querySelector("output").innerHTML="Easy"
+            }
+            if (document.getElementById("range").value == 5) {
+                speed = 7
+                document.querySelector("output").innerHTML="Meduim"
+            }
+            if (document.getElementById("range").value == 10) {
+                speed = 10
+                document.querySelector("output").innerHTML="Hard"
+            }
+        },1000)
+        class snakeParts {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+            }
+        }
+
+        function drawGame() {
+            clearScreen();
+            changePos();
+            getCollision();
+            drawSnake();
+            drawApple();
+            drawText();
+            setTimeout(drawGame, 1000 / speed);
+        }
+        function clearScreen() {
+            ctx.fillStyle = "black";
+            ctx.fillRect(0, 0, canvas.width, canvas.height)
+        }
+        function drawText() {
+            ctx.fillStyle = "white"
+            ctx.font = "22px verdana"
+            ctx.fillText("Score :- " + score, canvas.width - 140, 30)
+
+            ctx.fillStyle = "white"
+            ctx.font = "22px verdana"
+            ctx.fillText("High Score :- " + localStorage.getItem("highScore"), 0, 30)
+        }
+        function drawSnake() {
+            ctx.fillStyle = "green";
+            for (let i = 0; i < snakePartsStore.length; i++) {
+                const part = snakePartsStore[i];
+                ctx.fillRect(part.x * titleCounter, part.y * titleCounter, titleSize, titleSize);
+                snakePartsStore.shift()
+            }
+            snakePartsStore.push(new snakeParts(headX, headY));
+            ctx.fillStyle = "orangered";
+            ctx.fillRect(headX * titleCounter, headY * titleCounter, titleSize, titleSize);
+        }
+        function drawApple() {
+            ctx.fillStyle = "Crimson";
+            ctx.fillRect(foodX * titleCounter, foodY * titleCounter, titleSize, titleSize)
+        }
+        function getCollision() {
+            if (foodX === headX && foodY === headY) {
+                foodX = Math.floor(Math.random() * titleCounter);
+                foodY = Math.floor(Math.random() * titleCounter);
+                taillength++
+                score++
+
+                if (localStorage.getItem("highScore") === null) {
+                    localStorage.setItem("highScore", 0);
+                }
+
+                if (score > localStorage.getItem("highScore")) {
+                    localStorage.setItem("highScore", score);
+                }
+
+                document.querySelector("h3").innerHTML = `Your score is :- ${score}`
+            }
+        }
+        function changePos() {
+            headX += xVelocity;
+            headY += yVelocity;
+
+            if (headY > 19 || headX > 19) {
+                canvas.style.display = "none"
+                document.querySelector(".gameOver").style.display = "flex"
+            }
+            if (headY < 0 || headX < 0) {
+                canvas.style.display = "none"
+                document.querySelector(".gameOver").style.display = "flex"
+            }
+        }
+        document.body.addEventListener("keydown", keyDown);
+        function keyDown(e) {
+            //up
+            if (e.keyCode == 38) {
+                if (yVelocity == 1) return;
+                yVelocity = -1;
+                xVelocity = 0;
+            }
+            //down
+            if (e.keyCode == 40) {
+                if (yVelocity == -1) return;
+                yVelocity = 1;
+                xVelocity = 0;
+            }
+            //left
+            if (e.keyCode == 39) {
+                if (xVelocity == -1) return;
+                yVelocity = 0;
+                xVelocity = 1;
+            }
+            //right
+            if (e.keyCode == 37) {
+                if (xVelocity == 1) return;
+                yVelocity = 0;
+                xVelocity = -1;
+            }
+        }
+        drawGame();
+    </script>
+</body>
+
+</html>

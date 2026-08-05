@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Game</title>
+</head>
+
+<body>
+    <style>
+        * {
+            margin: 0;
+            overflow: hidden;
+        }
+
+        h2 {
+            z-index: 9999;
+            color: white;
+            position: absolute;
+        }
+
+        body {
+            background: #222;
+            color: white;
+        }
+
+        .continer {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .weloceBox {
+            padding: 20px 105px;
+            border-radius: 15px;
+            box-shadow: 15px 10px 15px 10px grey;
+            background-color: #333;
+            color: #fff;
+            width: calc(100%-50px);
+            max-width: 450px;
+            transform: scale(1.2);
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 35px;
+        }
+
+        h4 {
+            margin-top: 35px;
+            font-weight: 600;
+        }
+
+        .getStarted {
+            width: 100%;
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            color: white;
+            background: darkblue;
+            font-weight: 800;
+            font-size: 20px;
+            border: 0;
+        }
+
+        .theEndBox {
+            padding: 20px 105px;
+            border-radius: 15px;
+            box-shadow: 15px 10px 15px 10px grey;
+            background-color: #333;
+            color: #fff;
+            width: calc(100%-50px);
+            max-width: 450px;
+            transform: scale(1.2);
+            position: absolute;
+            z-index: 99999;
+        }
+    </style>
+    <h2 style="display: none;" id="scoring">Score:- <Span id="Scorer">0</Span></h2>
+    <div class="continer" id="con">
+
+        <div class="weloceBox">
+            <h2>Welcome to this Game</h2><br>
+            <h4>Created by Eyuel Liyew on 26/10/2015 E.C</h4><br>
+            <button class="getStarted" id="btn">Play Now !</button>
+        </div>
+    </div>
+    <canvas style="display: none;"></canvas>
+    <script>
+
+        const scoreOutput = document.querySelector("#Scorer"),
+            getStarted = document.querySelector(".getStarted");
+        document.getElementById("btn").addEventListener("click", () => {
+            document.getElementById("scoring").style.display = "block";
+            document.getElementById("con").style.display = "none";
+            document.querySelector("canvas").style.display = "block";
+        })
+        const canvas = document.querySelector("canvas"),
+            ctx = canvas.getContext("2d");
+        canvas.width = innerWidth;
+        canvas.height = innerHeight;
+        var shootParticlesStore = [];
+        var obstacleStore = [];
+        var obstacleColors = [
+            "gold",
+            "deepred",
+            "crimson",
+            "darkmagenta"
+        ]
+        var angle;
+        let shootes;
+        var animationParticles = [];
+        var score = 0;
+        var gameOver = false;
+        class PlayerClass {
+            constructor(x, y, r, c) {
+                this.x = x;
+                this.y = y;
+                this.r = r;
+                this.c = c;
+            }
+            drawPlayer() {
+                ctx.beginPath();
+                ctx.fillStyle = this.c;
+                ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2, false);
+                ctx.fill();
+            }
+        }
+
+        class PlayerShootParticles {
+            constructor(x, y, r, c, v) {
+                this.x = x;
+                this.y = y;
+                this.r = r;
+                this.c = c;
+                this.v = v;
+            }
+            drawPlayerShootParticles() {
+                ctx.beginPath();
+                ctx.fillStyle = this.c;
+                ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2, false);
+                ctx.fill();
+                this.x += this.v.x * 8;
+                this.y += this.v.y * 8;
+            }
+        }
+
+        class ObstacleClass {
+            constructor(x, y, r, c, v) {
+                this.x = x;
+                this.y = y;
+                this.r = r;
+                this.c = c;
+                this.v = v;
+            }
+            drawObstacle() {
+                ctx.beginPath();
+                ctx.fillStyle = this.c;
+                ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2, false);
+                ctx.fill();
+                this.x += this.v.x
+                this.y += this.v.y
+            }
+        }
+
+
+        const playerNew = new PlayerClass(canvas.width / 2, canvas.height / 2, 30, "floralwhite");
+        window.addEventListener("click", (e) => {
+            angle = Math.atan2(e.clientY - canvas.height / 2, e.clientX - canvas.width / 2)
+            shootParticlesStore.push(
+                new PlayerShootParticles(canvas.width / 2, canvas.height / 2, 8, "floralwhite", {
+                    x: Math.cos(angle),
+                    y: Math.sin(angle)
+                })
+            )
+        })
+        let x, y;
+        function generateObstacles() {
+            setTimeout(generateObstacles, 1500);
+            var radius = (Math.random() * 30) + 12;
+            if (Math.random() > 0.5) {
+                x = Math.random() < 0.5 ? 0 - radius : canvas.width + radius;
+                y = Math.random() * innerHeight;
+            } else {
+                y = Math.random() < 0.5 ? 0 - radius : canvas.height + radius;
+                x = Math.random() * innerHeight;
+            }
+            const angleOfObstacles = Math.atan2(canvas.height / 2 - y, canvas.width / 2 - x)
+            obstacleStore.push(
+                new ObstacleClass(
+                    x,
+                    y,
+                    radius,
+                    obstacleColors[Math.floor(Math.random() * obstacleColors.length)],
+                    {
+                        x: Math.cos(angleOfObstacles),
+                        y: Math.sin(angleOfObstacles)
+                    }
+                )
+            )
+        }
+        var animationToStop;
+        function animation() {
+            animationToStop = requestAnimationFrame(animation);
+            ctx.fillStyle = "rgba(0,0,0,0.1)";
+            ctx.fillRect(0, 0, innerWidth, innerHeight);
+            playerNew.drawPlayer();
+            shootParticlesStore.forEach((s) => {
+                s.drawPlayerShootParticles();
+            })
+            obstacleStore.forEach((ob, index) => {
+                ob.drawObstacle();
+                shootParticlesStore.forEach((shootes, shotoindex) => {
+                    const getCollision = Math.hypot(shootes.x - ob.x, shootes.y - ob.y);
+                    if (getCollision < ob.r + shootes.r) {
+                        if (ob.r > 20) {
+                            ob.r -= 15;
+                            shootParticlesStore.splice(shotoindex, 1);
+                        } else {
+                            obstacleStore.splice(index, 1);
+                            shootParticlesStore.splice(shotoindex, 1)
+                            score += 100;
+                            scoreOutput.innerHTML = score;
+                            // document.getElementById("EndScore").innerHTML=score;
+                        }
+                    }
+                })
+                if (Math.hypot(ob.x - playerNew.x, ob.y - playerNew.y) < ob.r + playerNew.r) {
+                    cancelAnimationFrame(animationToStop);
+                    gameOver = true
+                    ctx.fillStyle = "white"
+                    ctx.font = "75px vardana";
+                    ctx.fillText("Game Over!", canvas.width / 2 - 150, 150);
+
+                    if (localStorage.getItem("highScore") === null) {
+                        localStorage.setItem("highScore", 0);
+                    }
+
+                    if (gameOver) {
+                        if (score > localStorage.getItem("highScore")) {
+                            localStorage.setItem("highScore", score);
+                        }
+                    }
+
+
+                }
+            })
+            function drawHighScore() {
+                const highScore = localStorage.getItem("highScore");
+                ctx.fillStyle = "#FFFFFF";
+                ctx.font = "bold 24px Arial";
+                ctx.fillText(`High Score :- ${highScore}`, canvas.width - 250, 50)
+            }
+            drawHighScore();
+        }
+        animation();
+        generateObstacles();
+    </script>
+</body>
+
+</html>

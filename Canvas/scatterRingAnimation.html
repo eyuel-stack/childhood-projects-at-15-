@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tron-Like Particle Tunnels</title>
+</head>
+<body>
+  <style>*{overflow: hidden;margin: 0;}</style>
+  <canvas></canvas>
+  <script>
+    const canvas = document.querySelector("canvas"),
+    ctx=canvas.getContext("2d");
+    canvas.width=innerWidth;
+    canvas.height=innerHeight;
+   
+    var mouse = {
+      x:undefined,
+      y:undefined
+    };
+    addEventListener("mousemove",(e)=>{
+      mouse.x=e.clientX;
+      mouse.y=e.clientY;
+    })
+    var particleCounter = 50;
+    var radian = Math.PI*2/particleCounter;
+    var particlesStorage = [];
+    var colorStorage = [
+      "forestgreen",
+      "gold",
+      "dodgerblue",
+      "deepred"
+    ]
+    class animationClass {
+      constructor(x,y,r,c,v){
+        this.x=x;
+        this.y=y;
+        this.r=r;
+        this.c=c;
+        this.v=v;
+      }
+      draw(){
+        ctx.beginPath();
+        ctx.fillStyle=this.c;
+        ctx.arc(this.x,this.y,this.r,0,Math.PI*2,false);
+        ctx.fill();
+             this.x +=this.v.x;
+             this.y +=this.v.y;
+      }
+    }
+    function gererator(){
+      setTimeout(gererator,200);
+      for (let i = 0; i < particleCounter; i++) {
+        particlesStorage.push(
+          new animationClass(
+            mouse.x,
+            mouse.y,
+            2,
+            colorStorage[Math.floor(Math.random()*colorStorage.length)],
+            {
+              x:Math.cos(radian*i)*10,
+              y:Math.sin(radian*i)*10
+            }
+          )
+        )        
+      }
+    }
+    function animation(){
+      requestAnimationFrame(animation);
+      ctx.fillStyle="rgba(0,0,0,0.1)";
+      ctx.fillRect(0,0,innerWidth,innerHeight);
+      particlesStorage.forEach((p)=>{
+        p.draw();
+      })
+    }
+    gererator();
+    animation();
+  </script>
+</body>
+</html>

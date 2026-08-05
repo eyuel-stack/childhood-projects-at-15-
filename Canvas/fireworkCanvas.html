@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fireworks Animation</title>
+</head>
+<body>
+  <style>
+    *{
+      background: #222;
+      margin: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div class="welcom" style="position: absolute;z-index: 9999;padding: 20px;color: white;background: #222;box-shadow: 10px 10px 15px 10px grey;top: 150;left: 450;transition: 0.4s;opacity: 0;">
+    <h1>WELCOME TO THIS SITE</h1>
+  </div>
+  <canvas></canvas>
+  <script>
+    const welcom = document.querySelector(".welcom");
+    setTimeout(() => {
+      welcom.style.opacity = 1
+    }, 10000);
+    const canvas = document.querySelector("canvas"),
+    ctx = canvas.getContext("2d");
+    canvas.width=innerWidth;
+    canvas.height=innerHeight;
+    colorarry = [
+      "white",
+      "crimson",
+      "dodgerblue",
+      "orangered"
+    ];
+    const mouse={
+      x:undefined,
+      y:undefined
+    };
+
+    const FireWorkAudio = new Audio("https://freesound.org/data/previews/256/256518_4486188-lq.mp3");
+canvas.addEventListener("load", () => {
+  FireWorkAudio.play();
+});
+
+    let particles = [],
+         particleCount = 400,
+         angleDistribution = (Math.PI*2)/particleCount,
+         gravity=0.04,
+         friction=0.99,
+         speed = 11;
+  class ParticleClass {
+    constructor(x,y,dx,dy,r,c){
+      this.x=x;
+      this.y=y;
+      this.dx=dx;
+      this.dy=dy;
+      this.r = r;
+      this.c = c,
+      this.opacity = 1;
+    }
+    draw(){  
+      ctx.save();
+      ctx.globalAlpha=this.opacity;
+      ctx.beginPath();
+      ctx.fillStyle=colorarry[Math.floor(Math.random()*colorarry.length)];
+      ctx.arc(this.x,this.y,this.r,0,Math.PI*2,false);
+      ctx.fill();
+      ctx.restore();
+            this.dx *= friction;
+            this.dy += gravity;
+            this.x += this.dx; 
+            this.y += this.dy; 
+            this.opacity -= 0.005;
+    }
+  }
+
+  addEventListener("load",()=>{
+  const timer = setInterval(() => {
+    mouse.x = Math.random()*innerWidth;
+    mouse.y = Math.random()*innerHeight;
+    // if(particles.length > 1200) return;
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(
+        new ParticleClass(mouse.x,
+        mouse.y,
+        Math.cos(angleDistribution*i)*Math.random()*speed,
+        Math.sin(angleDistribution*i)*Math.random()*speed,3,"white")
+      )      
+    }
+  }, 2000);
+})
+
+const animation=()=>{
+  requestAnimationFrame(animation);
+  ctx.fillStyle="rgba(0,0,0,0.4)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p,Ix)=>{
+    if (p.opacity >0 ) {
+      p.draw();
+    } else {
+      particles.splice(Ix,1)
+    }
+  })
+}
+animation();
+
+  </script>
+</body>
+</html>

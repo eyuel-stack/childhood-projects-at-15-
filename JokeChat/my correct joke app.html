@@ -1,0 +1,253 @@
+<html>
+<body>
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+  }
+  .loader-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  z-index: 9999;
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+
+
+    body{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      width: 100%;
+background-color: teal;
+
+    }
+    label{
+      font-weight: 900;
+      font-size: 19px;
+    }
+    .con{
+width: 100%;
+max-width: 600px;
+    }
+    #joking{
+        width:auto;
+        height: 80px;
+        position: relative;
+    }
+    input[type="text"]{
+      padding: 25px;
+      font-size: 18px;
+      margin-left: 15px;
+      position: absolute;
+      color: transparent;
+      width: 100%;
+      height: 80px;
+      z-index: 2;
+      background-color: transparent;
+    }
+    #output{
+      height: 50px;
+      position: absolute;
+      font-size: 20px;
+      font-weight: 600;
+      padding: 25px;
+      width:calc(90%-35px);
+      display: flex;
+      z-index: 1;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      color: aliceblue;
+      background-color: transparent;
+    }input{
+      border: 2px solid floralwhite;
+    }#submit{
+      width: 90%;
+      padding: 10px;
+      margin-top: 20px;
+      background-color: rgb(10, 1, 65);
+      color: aliceblue;
+      font-weight: 900;
+      font-size: 19px;
+      transform: translateX(15px)
+    }::placeholder{
+      color: whitesmoke;
+      font-weight: 100;
+    }
+  </style>
+ <div class="loader-container" id="error" style="flex-direction: column;">
+  
+	<p id="lodtxt" style="font-size: 250%;color: floralwhite;">The answer is definitely this :-
+        
+    </p>
+    <h2 class="loader" id="answer" style="font-size: 250%;color: floralwhite;display: felx;flex-wrap: wrap;text-decoration: underline;width: 90%;text-align: center;"  >
+
+    </h2>
+  <button id="btnans" style="padding: 15px;font-size: 24px; background-color:white;color: rgba(0, 0, 0, 0.486);font-weight: 900;width: 75%;cursor: pointer; " onclick="location.reload()">Okay!, Try again for other question</button>
+           </div>
+
+
+
+           
+
+
+
+
+
+
+
+
+
+
+  <div class="con">
+    <h1 id="one" style="color: floralwhite;text-align: center;font-size: 55px;transition: .4s;">Joke Chap App <br>
+    </h1>
+    
+<span style="color: white;font-size: 19px;">Here you have to enter this article :- <br>"Hello eyuel, can you answer my questiones correctly ?"</span>
+<div id="joking">
+<input type="text" id="myInput" placeholder="Please input the above article....." onkeypress="handleInput()" required>
+<div id="output" onclick="clicked()"></div>
+</div>
+<br><br>
+
+<span style="color: white;font-size: 19px;">Input here your questiones?</span>
+<input type="search" placeholder="What is your Questiones?" id="search" required style="width: 90%;transform: translateX(15px); padding-bottom: 25px;background-color: teal; margin-top: 30px;font-weight: 150;color: floralwhite;font-size: 20px;">
+<button id="submit" style='filter:opacity(0.5);cursor:not-allowed;' onclick="showAnswer()">To know the answer</button>
+</div>
+<script>
+
+
+    document.getElementById('submit').disabled=true;
+            
+
+function showAnswer(){
+     const valueOfAnswer=document.getElementById('myInput').value;
+   document.getElementById('error').style.display="flex";
+   document.getElementById('answer').innerHTML=valueOfAnswer;
+ 
+}
+
+  let count = 0;
+  const output = document.getElementById('output');
+  
+  function handleInput(event) {
+    document.getElementById('submit').disabled=false;
+    document.getElementById('submit').style.filter='none';
+    document.getElementById('submit').style.cursor='pointer';
+
+
+    count++;
+    
+    // Perform some action based on the number of clicks
+    if (count === 1) {
+      output.innerHTML = 'h';
+  }    if (count === 2) {
+      output.innerHTML += `e`;
+  }    if (count === 3) {
+      output.innerHTML += `l`;
+  }    if (count === 4) {
+      output.innerHTML += `l`;
+  }    if (count === 5) {
+      output.innerHTML += `o`;
+  }    if (count === 6) {
+      output.innerHTML += ` `;
+  }    if (count === 7) {
+      output.innerHTML += `E`;
+  }    if (count === 8) {
+      output.innerHTML += `y`;
+  }    if (count === 9) {
+      output.innerHTML += `u`;
+  }    if (count === 10) {
+      output.innerHTML += `e`;
+  }    if (count === 11) {
+      output.innerHTML += `l`;
+  }  if (count === 12) {
+      output.innerHTML += `,`;
+  }if (count === 13) {
+      output.innerHTML += ` c`;
+  }if (count === 14) {
+      output.innerHTML += `a`;
+  }if (count === 15) {
+      output.innerHTML += `n`;
+  }if (count === 16) {
+      output.innerHTML += ` y`;
+  }if (count === 17) {
+      output.innerHTML += `o`;
+  }if (count === 18) {
+      output.innerHTML += `u`;
+  }if (count === 19) {
+      output.innerHTML += ` `;
+  }if (count === 20) {
+      output.innerHTML += `a`;
+  }if (count === 21) {
+      output.innerHTML += `n`;
+  }if (count === 22) {
+      output.innerHTML += `s`;
+  }if (count === 23) {
+      output.innerHTML += `w`;
+  }if (count === 24) {
+      output.innerHTML += `e`;
+  }if (count === 25) {
+      output.innerHTML += `r`;
+  }if (count === 26) {
+      output.innerHTML += ` `;
+  }if (count === 27) {
+      output.innerHTML += `m`;
+  }if (count === 28) {
+      output.innerHTML += `y`;
+  }if (count === 29) {
+      output.innerHTML += ` `;
+  }if (count === 30) {
+      output.innerHTML += `q`;
+  }if (count === 31) {
+      output.innerHTML += `u`;
+  }if (count === 32) {
+      output.innerHTML += `e`;
+  }if (count === 33) {
+      output.innerHTML += `s`;
+  }if (count === 34) {
+      output.innerHTML += `t`;
+  }if (count === 35) {
+      output.innerHTML += `i`;
+  }if (count === 36) {
+      output.innerHTML += `o`;
+  }if (count === 37) {
+      output.innerHTML += `n`;
+  }if (count === 38) {
+      output.innerHTML += `s`;
+  }if (count === 39) {
+      output.innerHTML += ` `;
+  }if (count === 40) {
+      output.innerHTML += `c`;
+  }if (count === 41) {
+      output.innerHTML += `o`;
+  }if (count === 42) {
+      output.innerHTML += `r`;
+  }if (count === 43) {
+      output.innerHTML += `r`;
+  }if (count === 44) {
+      output.innerHTML += `e`;
+  }if (count === 45) {
+      output.innerHTML += `c`;
+  }if (count === 46) {
+      output.innerHTML += `t`;
+  }if (count === 47) {
+      output.innerHTML += `l`;
+  }if (count === 48) {
+      output.innerHTML += `y`;
+  }if (count === 49) {
+      output.innerHTML += ` `;
+  }if (count === 50) {
+      output.innerHTML += `?`;
+  }
+  }
+</script>
+</body>
+</html>

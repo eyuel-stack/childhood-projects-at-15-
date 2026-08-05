@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>canvas</title>
+</head>
+<body>
+    <style>
+        *{
+            overflow: hidden;
+            background: #222;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <h1 style="position: absolute;text-align: center;font-size: 75px;color: white;margin-left: 450px;">LOADING....</h1>
+<script>
+    // $("canvas").slideDown(4000);
+</script>
+    <canvas></canvas>
+    <script>
+        const canvas = document.querySelector("canvas"),
+        ctx = canvas.getContext("2d");
+        canvas.width= innerWidth;
+        canvas.height= innerHeight;
+let storageArry = []
+        function hello(x,y,r,c){
+            this.x = x;
+            this.y = y;
+            this.r = r;
+            this.c = c;
+            this.radian=0;
+            this.velocity=0.05;
+            this.drawing = function (){
+                ctx.beginPath();
+                ctx.lineWidth=1;
+                ctx.strokeStyle=this.c;
+                ctx.arc(this.x,this.y,this.r,0,360,false);
+                ctx.stroke();
+                this.radian += this.velocity;
+                this.x += Math.cos(this.radian)*10;
+                this.y += Math.sin(this.radian)*10;
+            }
+        }
+        for (let i = 0; i < 1; i++) {
+            storageArry.push(
+                new hello(canvas.width/2,canvas.height/2-150,50,"white"),
+                new hello(canvas.width/2 - 250,canvas.height/2-150,50,"gold"),
+                new hello(canvas.width/2 + 250,canvas.height/2-150,50,"lime")
+                )
+        }
+        function animated(){
+            requestAnimationFrame(animated);
+            storageArry.forEach((e)=>{
+                e.drawing();
+            })
+        }
+        animated();
+    </script>
+</body>
+</html>

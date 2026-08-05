@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canvas Game!</title>
+</head>
+<body>
+  <style>
+    *{
+      margin: 0;
+      overflow: hidden;
+    }
+  </style>
+  <canvas></canvas>
+  <script>
+     const canvas = document.querySelector("canvas"),
+     ctx = canvas.getContext("2d");
+     canvas.width = innerWidth;
+     canvas.height = innerHeight;
+    const rectHeight = 25,
+             gap = 15,
+             rectStore = [],
+             rectCounter = 42;
+    let score = 0;
+    let rectWidth=205;
+    let dx=10,
+         dy=10;
+
+  class RectangleDrawingClass {
+    constructor(x, y, w, h) {
+      this.x = x;
+      this.y = y;
+      this.w = rectWidth;
+      this.h = rectHeight;
+    }
+    draw() {
+      ctx.fillStyle = "dodgerblue";
+      ctx.fillRect(this.x, this.y, this.w, this.h);
+    }
+  }
+
+  class PlayersBallClass {
+    constructor(x, y) {
+      this.x = x;
+      this.y = y;
+      this.r = 20;
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.fillStyle="floralwhite";
+      ctx.arc(this.x,this.y,this.r,0,360,false);
+      ctx.fill();
+      this.x += dx;
+      this.y += dy;
+    }
+  }
+
+  class PlayersBoardClass {
+    constructor(x, y) {
+      this.x = x;
+      this.y = y;
+      this.w = 300;
+      this.h = 30;
+    }
+    drawBoard() {
+      ctx.fillStyle = "floralwhite";
+      ctx.fillRect(this.x, this.y, this.w, this.h);
+    }
+  }
+
+  const newBall = new PlayersBallClass(innerWidth/2,innerHeight/2);
+  const newBoard = new PlayersBoardClass(undefined, innerHeight - 60);
+
+  for (let i = 0; i < rectCounter; i++) {
+    const row = Math.floor(i / Math.floor((canvas.width - gap) / (rectWidth + gap)));
+    const col = i % Math.floor((canvas.width - gap) / (rectWidth + gap));
+    rectStore.push(
+      new RectangleDrawingClass(
+        col * (rectWidth + gap) + gap,
+        row * (rectHeight + gap) + gap,
+        rectWidth,
+        rectHeight
+      )
+    );
+  }
+
+  function detectCollision(rect) {
+    if (
+      newBall.y + newBall.r >= rect.y &&   
+        newBall.y - newBall.r <= rect.y + rect.h && 
+        newBall.x + newBall.r >= rect.x &&    
+        newBall.x - newBall.r <= rect.x + rect.w) { 
+      return true;
+    }
+    return false;
+  }
+var animationId;
+  function animation() {
+    animationId=requestAnimationFrame(animation);
+    ctx.fillStyle = "rgb(0,0,0)";
+    ctx.fillRect(0, 0, innerWidth, innerHeight);
+    
+    addEventListener("mousemove",(e)=>{
+      newBoard.x = e.clientX - newBoard.w /2;
+    })
+
+    newBoard.drawBoard();
+    newBall.draw();
+
+    for (let i = 0; i < rectStore.length; i++) {
+      const rect = rectStore[i];
+      rect.draw();
+      if (detectCollision(rect)) {
+        rectStore.splice(i, 1);
+        score+=1;
+    
+        dy = -dy;
+        // i--;
+      }
+      if(rectStore.length<=0){
+        cancelAnimationFrame(animationId)
+        setTimeout(() => {
+          itIsGood();
+        }, 500);}
+    }
+    ctx.fillStyle="floralwhite";
+    ctx.lineWidth=50;
+    ctx.font="25px vardana"
+    ctx.fillText(`Score :- ${score}`,canvas.width-150,50)
+
+    if (newBall.y + newBall.r >= newBoard.y &&   
+        newBall.y + newBall.r <= newBoard.y + newBoard.h && 
+        newBall.x >= newBoard.x  &&
+        newBall.x <= newBoard.x + newBoard.w
+        ) {  
+      dy = -dy;
+    }
+
+    if (newBall.x + newBall.r >= innerWidth || newBall.x - newBall.r <= 0) {
+      dx =-dx;
+    }
+    if (newBall.y - newBall.r <= 0) {
+      dy = -dy;
+    }
+    if (newBall.y + newBall.r >= innerHeight) {
+      setTimeout(() => {
+        cancelAnimationFrame(animationId);
+        gameOver();
+      }, 500);
+    }
+  }
+  function gameOver(){
+    ctx.fillStyle="floralwhite";
+    ctx.font="105px vardana";
+    ctx.fillText("Game Over!",canvas.width/2-185,canvas.height/2);
+  }
+  function itIsGood(){
+    ctx.fillStyle="floralwhite";
+    ctx.font="105px vardana";
+    ctx.fillText("Good!",canvas.width/2-185,canvas.height/2);
+  }
+  animation();
+
+ 
+  </script>
+</body>
+</html>

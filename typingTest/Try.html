@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+var canvas=document.createElement("canvas");
+var ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+document.body.appendChild(canvas);
+var lastX=0,
+      lastY = 0,
+      isDragging = false;
+      canvas.addEventListener("mousedown",(e)=>{
+        lastX=e.clientX;
+        lastY=e.clientY;
+        isDragging=true;
+      })
+      canvas.addEventListener("mousemove",(e)=>{
+        if (isDragging) {
+            draggiger(lastX,lastY);
+            lastX=e.clientX;
+            lastY=e.clientY;
+        }
+      })
+      canvas.addEventListener("mouseup",()=>{
+        isDragging=false
+      })
+      function draggiger(x,y){
+        this.x=x;
+        this.y=y;
+        ctx.clearRect(0,0,innerWidth,innerHeight)
+        ctx.beginPath();
+        ctx.fillStyle="blue";
+        ctx.fillRect(this.x-250,this.y-50,500,100);
+      }
+// function animation(){
+//     requestAnimationFrame(animation);
+//     ctx.clearRect(0,0,innerWidth,innerHeight)
+// }
+// animation();
+
+
+    </script>
+</body>
+</html>

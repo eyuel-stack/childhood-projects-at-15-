@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Maeo Game</title>
+</head>
+<body>
+	<style>
+		*{
+			margin: 0;
+			overflow: hidden;
+		}
+	</style>
+	<canvas></canvas>
+	<script>
+		const canvas = document.querySelector("canvas"),
+		          ctx =canvas.getContext("2d");
+				  canvas.width=innerWidth;
+				  canvas.height=innerHeight;
+				    var garvity = 0.5;
+	    class playerClass{
+			constructor(){
+				this.position = {x:100,y:100};
+				this.width = 30;
+				this.height = 30;
+				this.velocity ={
+					x:0,
+					y:0
+				};
+			}
+			draw(){
+				ctx.fillStyle="blue";
+				ctx.fillRect(this.position.x,this.position.y,this.width,this.height);
+			}
+			update(){
+				this.position.y+=this.velocity.y;
+				this.position.x+=this.velocity.x;
+				if(this.position.y+this.height+this.velocity.y<=canvas.height)
+				{this.velocity.y += garvity;}
+				else {this.velocity.y = 0}
+				this.draw();
+			}
+		}
+
+	class platform{
+		constructor(){
+			this.width=200;
+			this.height=20;
+			this.position={
+				x:200,
+				y:100
+			};
+		}
+		draw(){
+			ctx.fillStyle="crimson";
+			ctx.fillRect(this.position.x,this.position.y,this.width,this.height)
+
+		}
+	}
+	    const platformNews = new platform();
+		const playerNew = new playerClass();
+		const keys = {
+			right:{
+				pressed:false
+			},
+			left:{
+				pressed:false
+			}
+		}
+
+		function animation(){
+			requestAnimationFrame(animation);
+			ctx.fillStyle="rgba(0,0,0,1)"
+			ctx.fillRect(0,0,innerWidth,innerHeight)
+		    playerNew.update();
+			platformNews.forEach((platform) =>{
+				platform.draw();
+			})
+		    platformNew.draw();
+			if (keys.right.pressed && playerNew.position.x < 400) {
+				playerNew.velocity.x=5;
+			}else if(keys.left.pressed && playerNew.position.x > 100){
+				playerNew.velocity.x=-5;
+			} else {
+				playerNew.velocity.x=0;
+				if (keys.right.pressed) {
+					// platformNew.position.x -=5;
+					platformNews.forEach((platform) =>{
+						platform.position.x -=5
+			       })
+				}else if(keys.left.pressed){
+					platformNews.forEach((platform) =>{
+						platform.position.x +=5
+			       })
+				}
+			}
+			
+			platformNews.forEach((platform)=>{
+			if (playerNew.position.y + playerNew.height <= platform.position.y && playerNew.position.y + playerNew.height + playerNew.velocity.y <= platform.position.y && 
+			    playerNew.position.x + playerNew.width >= platform.position.x && playerNew.position.x <= platform.position.x + platform.width) {
+				playerNew.velocity.y = 0
+			}
+		})
+		}
+		animation();
+	addEventListener("keydown",({keyCode})=>{
+		console.log(keyCode)
+		switch(keyCode){
+			case 38://up
+				playerNew.velocity.y -=20;
+			break
+			case 40://down
+			    playerNew.velocity.y +=20;
+			break
+			case 37://left
+			    playerNew.velocity.x-=3;
+			    keys.left.pressed = true
+			break
+			case 39://right
+			    playerNew.velocity.x+=3;
+		        keys.right.pressed = true;
+		}
+		console.log( keys.right.pressed);
+	})
+	addEventListener("keyup",({keyCode})=>{
+		console.log(keyCode)
+		switch(keyCode){
+			case 38://up
+			break
+			case 40://down
+			break
+			case 37://left
+			    playerNew.velocity.x=0;
+			    keys.left.pressed = false
+			break
+			case 39://right
+			    playerNew.velocity.x=0;
+				keys.right.pressed = false
+		}
+		console.log( keys.right.pressed);
+	})
+	</script>
+</body>
+</html>
+
+
+
+
+
+
+

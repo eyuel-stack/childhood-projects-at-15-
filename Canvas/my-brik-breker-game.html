@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brick-Breaker-Game</title>
+    <style>
+        *{
+            margin: 0;
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body>
+    <canvas></canvas>
+    <script>
+    const canvas = document.querySelector("canvas"),
+              ctx = canvas.getContext("2d");
+    canvas.width=innerWidth;
+    canvas.height=innerHeight;
+    window.addEventListener("resize",()=>{location.reload()})
+    var reactWidth = 154,
+          reactHeight = 25,
+          cols = 8,
+          rows = 7,
+          gap = 15,
+          PlayerBoard,
+          Boardwidth=250,
+          ReactStores = [];
+
+    class rectsClass{
+    draw(){
+        for (let c = 0; c < cols; c++) {            
+            for (let r = 0; r < rows; r++) {        
+                const x = c*(gap + reactWidth),
+                          y = r*(gap + reactHeight);
+                ctx.fillStyle="dodgerblue";
+                ctx.fillRect(x,y,reactWidth,reactHeight);
+            }
+        }
+    }
+    }
+
+    class playesrsBall{
+        constructor(x,y){
+            this.x=x;
+            this.y=y;
+            this.dx = 4;
+            this.dy = 4;
+            this.r = 25;
+        }
+        draw(){
+            ctx.beginPath();
+            ctx.fillStyle="floralwhite";
+            ctx.arc(this.x,this.y,this.r,0,Math.PI*2,false);
+            ctx.fill();
+            this.x+=this.dx;
+            this.y+=this.dy;
+        }
+    }
+    class playersBoard{
+        constructor(x,y){
+            this.x=x;
+            this.y=y;
+            this.width=Boardwidth;
+            this.height = 25;
+        }
+        draw(){
+            ctx.fillStyle="floralwhite";
+            ctx.fillRect(this.x,this.y,this.width,this.height);
+        }
+    }
+
+    const PlayerBall = new playesrsBall(canvas.width/2,canvas.height);
+       ReactStores.push(
+        new rectsClass()
+       )
+
+    function getCollisionBallandReacts(rect) {
+    if (newBall.y + newBall.r >= rect.y &&   
+        newBall.y - newBall.r <= rect.y + rect.h && 
+        newBall.x + newBall.r >= rect.x &&    
+        newBall.x - newBall.r <= rect.x + rect.w) { 
+      return true;
+    }
+    return false;
+  }
+
+    var animationId;
+    function animation(){
+        animationId=requestAnimationFrame(animation);
+        ctx.fillStyle="#111";
+        ctx.fillRect(0,0,innerWidth,innerHeight);
+        addEventListener("mousemove",(e)=>{
+            PlayerBoard = new playersBoard(e.clientX-Boardwidth/2,canvas.height-60);
+        })
+        PlayerBoard.draw();
+        PlayerBall.draw();
+
+
+        if (
+            PlayerBall.y + PlayerBall.r >= PlayerBoard.y &&
+            PlayerBall.x + PlayerBall.r >= PlayerBoard.x 
+        ) {
+            PlayerBall.dy = -(PlayerBall.dy)
+        }
+
+        for (let i = 0; i < ReactStores.length; i++) {
+            const elems = ReactStores[i];
+            elems.draw();
+            if (
+        PlayerBall.y + PlayerBall.r >= elems.y &&
+        PlayerBall.y - PlayerBall.r <= elems.y + elems.h && 
+        PlayerBall.x + PlayerBall.r >= elems.x &&
+        PlayerBall.x - PlayerBall.r <= elems.x + elems.w) {
+                }{
+                    console.log("hello")
+                    ReactStores.splice(i,1)
+                }
+        }
+
+          if (PlayerBall.x + PlayerBall.r > innerWidth) {
+            PlayerBall.dx = -PlayerBall.dx;
+         }
+         else if(PlayerBall.x - PlayerBall.r < 0){
+            PlayerBall.dx = Math.abs(-PlayerBall.dx);
+         }
+         else if(PlayerBall.y - PlayerBall.r < 0){
+            PlayerBall.dy = Math.abs(-PlayerBall.dy);
+         }
+         else if(PlayerBall.y + PlayerBall.r > innerHeight){
+            PlayerBall.dy = -PlayerBall.dy;
+            // cancelAnimationFrame(animationId);
+            // ctx.fillStyle="white";
+            // ctx.font="75px white"
+            // ctx.fillText("Game Over!",canvas.width/2-200,canvas.height/2)
+         }
+    }
+    animation();
+    </script>
+</body>
+</html>

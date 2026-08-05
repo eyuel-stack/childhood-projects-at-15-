@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackers_Screen</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        overflow: hidden;
+    }
+</style>
+
+<body>
+    <canvas></canvas>
+    <script>
+        const canvas = document.querySelector("canvas"),
+            ctx = canvas.getContext("2d");
+
+        canvas.width = innerWidth;
+        canvas.height = innerHeight;
+
+        var numArray = [
+            0, 1
+        ],
+            numStore = [],
+            numSpeed = [
+                10, 11, 12, 13, 14, 15
+            ];
+
+        class numClass {
+            constructor(x, y, n) {
+                this.x = x;
+                this.y = y;
+                this.n = n;
+            }
+            draw() {
+                ctx.fillStyle = "lime";
+                ctx.font = "18px Times";
+                ctx.fillText(this.n, this.x, this.y)
+                this.y += 10
+            }
+        }
+
+
+
+        var newValForNumClass =
+            setInterval(() => {
+                for (let i = 0; i < 50; i++) {
+                    numStore.push(
+                        new numClass(
+                            30 * i, 10, numArray[Math.floor(Math.random() * numArray.length)]
+                        )
+                    )
+                }
+            }, 100);
+
+        function animation() {
+            requestAnimationFrame(animation);
+            ctx.fillStyle = "rgba(0,0,0,1)"
+            ctx.fillRect(0, 0, innerWidth, innerHeight);
+            ctx.fillStyle = "white";
+            ctx.font = "42px Times";
+            ctx.fillText("Hacker's Screen Animation", canvas.width/2 - 200, 50)
+
+            numStore.forEach((e, idx) => {
+                e.draw();
+                numStore.slice(idx, 1)
+            })
+        }
+        animation();
+    </script>
+</body>
+
+</html>

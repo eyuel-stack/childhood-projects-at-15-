@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrome Page</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: content-box;
+        }
+        .continer{
+            background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9nvggetu_IM9-3M3GzFAN4nSCHa4Z31GQ3Q&usqp=CAU');
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            flex-direction: column;
+        }
+        .google{
+            font-weight: 700;
+            font-size: 75px;
+            color: white;
+            margin-bottom: 75px;
+        }
+        .search,form{
+            width: 1000px;
+            display: flex;
+        }
+        #input{
+            padding: 15px;
+            border-radius: 12px;
+            width: 100%;
+        }
+        ::placeholder{
+            color: #333;
+            font-size: 18px;
+            font-weight: 700;
+            font-family: cursive;
+        }
+        input[type="submit"]{
+            background: linear-gradient(45deg,hotpink,orangered);
+            border: none;
+            outline: none;
+            padding: 15px;
+            border-radius: 45%;
+            cursor: pointer;
+            color: white;
+            font-size: 17px;
+            margin-left: -50px;
+        }
+        input[type="submit"]:hover{
+            filter: grayscale(1);
+        }
+        input[type="submit"]:active{
+            transform:translateY(8px);
+        }
+        .quicklinks{
+            border-radius: 15px;
+            border: 2px solid rgb(0, 0, 0);
+            width: 600px;
+            height: 400px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        a{
+            width: 78px;
+            height: 38px;
+            padding: 12px;
+            margin: 15px;
+        }
+        button{
+            width: 100%;
+        }
+        button img{
+            width: 58px;
+            height: 38px;
+        }
+    </style>
+</head>
+<body>
+    <div class="continer">
+        <div class="google">
+            <h1>My Google</h1>
+        </div>
+        <div class="search">
+            <form action="https://www.google.com/search" method="GET">
+                <input type="search"  id="input" placeholder="Plz Eyuel Search anything here......">
+                <input type="submit" value="Search">
+            </form>
+        </div>
+        <div class="quicklinks">
+            <a href="https://www.google.com/search?client=avast-a-1&q=english+to+amharic+translation&oq=eng&aqs=avast.0.69i59l2j69i57j69i59j0l4.2027j0j15&ie=UTF-8">
+                <button><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQD9HZyvZkpDyMgd-Q5X7epvLmLjPNbcQrvag&usqp=CAU" ></button>
+                 <span style="text-align: center;color: white;text-decoration: none;">Amharic to English</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

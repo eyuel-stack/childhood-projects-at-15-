@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>js</title>
+  <style>
+      body{
+        display: flex;
+        justify-content: center;
+        height: 100vh;
+        background: linear-gradient(orange,white);
+      }
+      #in:hover{
+filter: grayscale(0.46);
+      }
+      #in:active{
+        transform: translateY(5px);
+      }
+      
+      #in{
+  padding: 7.5px;
+  background-color: lightskyblue;
+  color:black;
+font-weight: 900;
+font-size: 18px;
+outline: none;
+border: none;
+}#numb:focus{
+  width: 300px;
+}
+#numb{
+  padding: 8px;
+  font-size: 20px;
+  position: relative;
+}
+#numb::placeholder{
+  color: black;
+  font-size: 16px;
+  font-weight: 300;
+}
+.fel{
+  margin-left: 20px;
+  font-weight: 800;
+  font-size: 18px;
+}
+#error{
+  color: red;
+  font-size: 18px;
+}
+#trig{
+  accent-color: springgreen;
+}
+#log{
+  accent-color:red;
+}
+
+  </style>
+</head>
+<body>
+  <div style="position: absolute;margin-top: 0px;">
+  <legend style="border-right: 2px solid white;border-bottom: 2px solid white;">set by:Eyuel Liyew In 23/07/2015 E.C</legend>
+  <h1 style="margin-left: 5px;position: absolute;margin-top: 10px;">Trigonometric & Logarithm  Value Finder App</h1>
+</div>
+  
+
+  <div class="con" style="display: inline-block;position: absolute;margin-top: 200px;">
+   
+<input type="text" style="margin-left: 15px;" name="" id="numb" placeholder="Input the numbers...."> <div id="selects" style="display: flex;font-size: 20px;justify-content: center;">
+  <input type="radio"  name="log" id="trig" onclick="chekertrig()">Trigonometric
+  <input type="radio"  name="log" id="log"  onclick="chekerlog()">Logarithm</div>
+<p id="error"></p>
+<div class="fel" id="fel"></div>
+</div>
+
+<strong style="position: absolute; margin-bottom: 0px;font-weight: 820;margin-top: 650px;"><span style="text-decoration: underline;">NOTE:-</span>Infinity equal to (=) Doesn't exist!!  </strong>
+<script>
+  function chekertrig(){
+         var input=document.getElementById('numb').value;
+         var inputt=document.getElementById('numb');
+         var text=document.getElementById('error'); 
+           const sin=Math.sin(input*Math.PI/180),
+                     cos=Math.cos(input*Math.PI/180),
+                     tan=Math.tan(input*Math.PI/180),
+                     csc=1/Math.sin(input*Math.PI/180),
+                     sec=1/Math.cos(input*Math.PI/180),
+                     cot=1/Math.tan(input*Math.PI/180);
+                     if (Number(input)) {
+                inputt.style.marginLeft='75px';     
+      document.querySelector('.fel').innerHTML=`<br> The SIN value of ${input}° is =`+' '+Math.sin(input*Math.PI/180);
+      document.querySelector('.fel').innerHTML+=`<br> The COS value of ${input}° is =`+' '+Math.cos(input*Math.PI/180);
+      document.querySelector('.fel').innerHTML+=`<br> The TAN value of ${input}° is =`+' '+Math.tan(input*Math.PI/180);
+          document.querySelector('.fel').innerHTML+=`<br> The CSC value of ${input}° is =`+' '+1/Math.sin(input*Math.PI/180);
+          document.querySelector('.fel').innerHTML+=`<br> The SEC value of ${input}° is =`+' '+1/Math.cos(input*Math.PI/180);
+          document.querySelector('.fel').innerHTML+=`<br> The COT value of ${input}° is =`+' '+1/Math.tan(input*Math.PI/180);
+      document.getElementById('fel').style.color='forestgreen';
+                    
+        }
+          if (isNaN(input)) {
+      document.getElementById('fel').style.marginLeft='40';
+
+      document.getElementById('fel').innerHTML=`It doesn't a number! <br> please input numbers only!`;
+      document.getElementById('fel').style.color='red';
+    }   
+  }
+  function chekerlog(){
+    var input=document.getElementById('numb').value;
+    var inputt=document.getElementById('numb');
+
+    if(Number(input)){
+      inputt.style.marginLeft='105px';     
+
+  document.getElementById('fel').innerHTML= `The Common logarithm value of ${input} is =`+Math.log10(input);
+  document.getElementById('fel').style.color='black';
+    }
+  if (isNaN(input)) {
+      document.getElementById('fel').innerHTML=`It doesn't a number! <br> please input numbers only!`;
+      document.getElementById('fel').style.marginLeft='40';
+      document.getElementById('fel').style.color='red';
+    }   
+  }
+</script>
+</body>
+</html>

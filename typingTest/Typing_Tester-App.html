@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing_Speed_Tester</title>
+    <style>
+        *{
+            margin: 0;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        body{
+            overflow: hidden;
+        }
+        .continer{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 139, 0.826);
+            background-attachment: fixed;
+        }
+        .app{
+            flex-direction: column;
+            padding: 20px;
+            box-shadow:  5px 10px 15px 15px rgba(17, 17, 17, 0.3);
+            flex-wrap: wrap;
+            width: calc(100% - 50px);
+            max-width: 750px;
+            text-align: left;
+        }
+        .title{
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        #titler{
+            color: white;
+            font-size: 35px;
+            font-weight: 700;
+        }
+        #timer,.timeUp{
+            text-align: center;
+            color: white;
+            font-weight: 800;
+            font-size: 32px;
+            font-family: cursive;
+        }
+        .timeUp{
+            color:orangered;
+            display: none;
+        }
+        .rankes{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .rankes h3{
+            font-size: 22px;
+            color: wheat;
+            margin:15px 20px;
+        }
+        .mainText,.inputArea{
+            font-weight: 700;
+            font-size: 20px;
+            width: 100%;
+            height: 250px;
+            margin-top: 15px;
+        }
+        .inputArea{
+            position: absolute;
+            margin-top: -250px;
+            background: transparent;
+        }
+        #input{
+            width: calc(100% - 600px);
+            border-radius: 5px;
+            height: 250px;
+            background: transparent;
+            border: none; 
+            outline: none;
+            color: transparent;
+            font-weight: 700;
+            position: absolute;
+            font-size: 20px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .correct{
+            color: lime;
+        }
+        .incorrect{
+            color: rgb(255, 77, 77);
+            font-style: oblique;
+            text-decoration: underline;
+        }
+        #tryAgain:active{
+            transform: translateY(8px);
+        }
+    </style>
+</head>
+<body>
+    <div class="continer" id="continer">
+        <div class="app">
+            <div class="title">
+                <legend style="color: white;font-size: 17px;font-weight: 200;">Created by Eyuel Liyew.  (30/10/2015 E.C)</legend>
+                <h1 id="titler">Typing Speed Tester App</h1>
+                <h2 id="timer">60</h2>
+                <h3 style="color: white;text-decoration: underline;"> <span  class="highScore"></span> <span style="font-weight: 450;font-size: 18px;"></span></h3>
+            </div>
+            <div class="rankes">
+                <h3>Correct Counter <span  class="chartCounterCorrect">00</span></h3>
+                <h3>Mistakes Counter <span  class="chartCounterMIstake">00</span></h3>
+                <h3>Your Speed  <span  class="chartCounterMpM">00</span> <span style="font-weight: 450;font-size: 18px;">WPM</span></h3>
+            </div>
+            <hr>
+            <h1 class="toStart" style="text-align: center; transform: scale(8);color: crimson;">3</h1>
+            <div class="mainText">
+                <p id="paragraph" style="color: white;"></p>
+            </div>
+            <div class="inputArea">
+                <textarea  id="input" autofocus></textarea>
+            </div>
+            <div class="tryagain" style="display: flex;justify-content: center;align-items: center;">
+                <button id="tryAgain" style="display:block;margin-top: 25px;padding: 12px;width: 100%;border-radius: 10px;border: none;font-size: 22px;font-weight: 200;cursor: pointer;background: #111;color: white;" onclick="location.reload()">Try Again</button>
+            </div>
+       </div>
+    </div>
+    <script>
+        const textAreaInput = document.querySelector("#input"),
+                  mainParagraph = document.getElementById("paragraph"),
+                  timer = document.querySelector("#timer"),
+                  continer = document.getElementById("continer"),
+                  highScore = document.querySelector(".highScore"),
+                  timeUp = document.getElementById("timeUp"),
+                  StartCounter = document.querySelector(".toStart");
+                  paragraphText = "Ethiopia is a country with a rich cultural heritage that dates back thousands of years. The people of Ethiopia have a long and proud history, and their traditions and customs are deeply rooted in their culture. From the ancient rock-hewn churches of Lalibela to the colorful festivals of Timkat and Meskel,Ethiopian art is also a significant part of the country's cultural heritage. Ethiopian art is known for its intricate designs and vivid colors, and can be found in a variety of mediums, including paintings, textiles, and sculptures. Ethiopian art has many different styles and influences, including ancient Christian art and traditional tribal art.";
+                  let IsCorrect = false;
+                  let correctCounter = 0;
+                  var WPMValue;
+    continer.style.height = window.innerHeight;
+        let timerVal = 60;
+        var toStartAnimation = 3;
+       setInterval(()=>{
+        toStartAnimation--
+        if (toStartAnimation == 2) {
+            StartCounter.innerHTML=toStartAnimation;
+            StartCounter.style.color = "gold";
+        }
+        if (toStartAnimation == 1) {
+            StartCounter.innerHTML=toStartAnimation;
+            StartCounter.style.color = "forestgreen";
+        }
+        if (toStartAnimation == 0) {
+            StartCounter.innerHTML=toStartAnimation;
+            StartCounter.style.color = "white";
+            setTimeout(()=>{
+            StartCounter.style.display = "none";
+            },700)
+        }
+        },1000)
+
+    setTimeout(()=>{
+    setInterval(()=>{
+            timerVal-=1;
+            timer.innerHTML=timerVal;
+            if (timerVal <= 10) {
+                timer.style.color="red"
+            }
+            if (timerVal == 0) {
+                textAreaInput.disabled=true;
+                timer.style.display="none";
+                // textAreaInput.style.display="none";
+                // mainParagraph.style.display="none";
+            }
+        },1000)
+    },3500)
+    //cheacking
+textAreaInput.addEventListener("input", () => {
+  const arrayQuote = mainParagraph.querySelectorAll("span");
+  const arrayValue = textAreaInput.value.split("");
+  let correctCount = 0;
+  let incorrectCount = 0;
+  arrayQuote.forEach((characterSpan, index) => {
+    const character = arrayValue[index];
+    if (character == null) {
+      characterSpan.classList.remove("correct");
+      characterSpan.classList.remove("incorrect");
+    } else if (character === characterSpan.innerText) {
+      characterSpan.classList.add("correct");
+      characterSpan.classList.remove("incorrect");
+      correctCount++;
+    } else {
+      characterSpan.classList.remove("correct");
+      characterSpan.classList.add("incorrect");
+      incorrectCount++;
+    }
+  });
+  document.querySelector(".chartCounterCorrect").innerHTML=correctCount;
+  document.querySelector(".chartCounterMIstake").innerHTML=incorrectCount;
+     WPMValue = (Math.round(((correctCount) / 5)));
+  document.querySelector(".chartCounterMpM").innerHTML=WPMValue;
+
+  if (localStorage.getItem("highScore") === null) {
+        localStorage.setItem("highScore", 0);
+    }
+  if (WPMValue > localStorage.getItem("highScore")) {
+    localStorage.setItem("highScore", WPMValue);
+  }
+highScore.innerHTML= `High Score:- ${localStorage.getItem("highScore")} WPM`;
+
+});
+//cheacking
+paragraphText.split("").forEach((character) => {
+  const characterSpan = document.createElement("span");
+  characterSpan.innerHTML = character;
+  mainParagraph.appendChild(characterSpan);
+});
+
+//high score//////////////////////////////////////=============///////////////////
+    </script>
+</body>
+</html>

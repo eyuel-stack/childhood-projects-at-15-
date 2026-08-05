@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      src="https://unpkg.com/react@18/umd/react.development.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+      crossorigin
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <title>My-React</title>
+    <style>
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .colors {
+        width: 100px;
+        height: 100px;
+        border-radius: 15px;
+        background-color: #333;
+        cursor: pointer;
+        margin: 25px;
+      }
+      .colorses {
+        width: 100px;
+        height: 100px;
+        border-radius: 15px;
+        background-color: rgb(85, 9, 227);
+        cursor: pointer;
+        margin: 25px;
+      }
+      .color {
+        width: 100px;
+        height: 100px;
+        border-radius: 15px;
+        background-color: rgb(160, 16, 16);
+        cursor: pointer;
+        margin: 25px;
+      }
+    </style>
+  </head>
+  <body id="Continer">
+    <script type="text/babel">
+
+
+
+      function Myapp() {
+        const [score, scoreset] = React.useState(0);
+        
+        
+        
+        const Myfuc = () => {
+          scoreset(score + 1);
+         $(".demo").hide(500);
+$("#cont").show(500);
+
+        };
+        const Myfuc1 = () => {scoreset(score );$(".demo").hide(500);$("#cond").show(100);};
+        const Myfuc2 = () => {scoreset(score );$(".demo").hide(500);$("#conf").show(100);};
+        const Myfuc3 = () => {scoreset(score );$(".demo").hide(500);};
+window.addEventListener("load",()=>{
+$(".demo").hide(100);
+$("#con").show(100);
+})
+        return (
+            <div>
+            <h1>Score {score}</h1>
+
+          <div id="con" className="demo">
+            <div className="colors" onClick={Myfuc1}></div>
+            <div className="colors" onClick={Myfuc}></div>
+            <div className="colors" onClick={Myfuc2}></div>
+            <div className="colors" onClick={Myfuc3}></div>
+          </div>
+          <div id="cont" className="demo">
+            <div className="colors" onClick={Myfuc}></div>
+            <div className="colors" onClick={Myfuc}></div>
+            <div className="colors" onClick={Myfuc3}></div>
+            <div className="colors" onClick={Myfuc}></div>
+          </div>
+          <div id="cond" className="demo">
+            <div className="colorses" onClick={Myfuc}></div>
+            <div className="colorses" onClick={Myfuc1}></div>
+            <div className="colorses" onClick={Myfuc2}></div>
+            <div className="colorses" onClick={Myfuc3}></div>
+          </div>
+          <div id="conf" className="demo">
+            <div className="color" onClick={Myfuc1}></div>
+            <div className="color" onClick={Myfuc3}></div>
+            <div className="color" onClick={Myfuc2}></div>
+            <div className="color" onClick={Myfuc}></div>
+          </div>
+
+
+          </div>
+        );
+      }
+      const Continer = document.getElementById("Continer"),
+        Root = ReactDOM.createRoot(Continer);
+      Root.render(<Myapp />);
+    </script>
+  </body>
+</html>

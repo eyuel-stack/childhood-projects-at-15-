@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency_Convertor_App</title>
+    <style>
+        *{
+            margin: 0;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .continer{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgb(2, 37, 72);
+            color: white;
+        }
+        .app{
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 10px 10px 10px gray;
+            border-radius: 12px ;
+            border: 2px solid gray;
+        }
+        #title{
+            font-weight: 700;
+            font-size: 35px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        small{
+            font-weight: 450;
+            font-size: 20px;
+        }
+        .forms{
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        .inputerDivs{
+            display: flex;
+            margin: 10px;
+            justify-content: space-between;
+        }
+        select,input:not(#goBtn){
+            flex: 1;
+            padding: 12px;
+            border: none;
+            outline: none;
+            border-radius: 5px;
+            max-width: 250px;
+        }
+        label{
+            font-size: 18px;
+            font-weight: 450;
+            margin-left: 25px;            
+        }
+        #goBtn{
+            padding: 12px;
+            border-radius: 45px;
+            font-size: 18px;
+            background: black;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            margin-top: 15px;
+        }
+        #goBtn:active{
+            transform: translateY(8px);
+        }
+        option{
+            font-size: 18px;
+            font-weight: 600;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+        .result{
+            font-size: 25px;
+            font-weight: 450;
+            text-align: center;
+            margin-top: 25px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="continer">
+        <div class="app">
+            <legend style="text-align: center;color: white;font-size: 18px;font-weight: 800;">Created by Eyuel LIyew on (01/11/2015 E.C)</legend>
+            <h1 id="title">Currency Converter App <small>(with API)</small></h1>
+            <hr>
+            <div class="forms">
+                <div class="inputerDivs">
+                <label for="fromCurrency">The Currency Type FROM :- </label>
+                <select id="selcets">
+                    <!-- <option>None Input</option> -->
+                   <option> AED (United Arab Emirates Dirham)</option>
+                   <option> AFN (Afghan Afghani)</option>
+                   <option> ALL (Albanian Lek)</option>
+                   <option> AMD (Armenian Dram)</option>
+                   <option> ANG (Netherlands Antillean Guilder)</option>
+                   <option> AOA (Angolan Kwanza)</option>
+                   <option> ARS (Argentine Peso)</option>
+                   <option> AUD (Australian Dollar)</option>
+                   <option> AWG (Aruban Florin)</option>
+                   <option> AZN (Azerbaijani Manat)</option>
+                   <option> BAM (Bosnia-Herzegovina Convertible Mark)</option>
+                   <option> BBD (Barbadian Dollar)</option>
+                   <option> BDT (Bangladeshi Taka)</option>
+                   <option> BGN (Bulgarian Lev)</option>
+                   <option> BHD (Bahraini Dinar)</option>
+                   <option> BIF (Burundian Franc)</option>
+                   <option> BMD (Bermudan Dollar)</option>
+                   <option> BND (Brunei Dollar)</option>
+                   <option> BOB (Bolivian Boliviano)</option>
+                   <option> BRL (Brazilian Real)</option>
+                   <option> BSD (Bahamian Dollar)</option>
+                   <option> BTC (Bitcoin)</option>
+                   <option> BTN (Bhutanese Ngultrum)</option>
+                   <option> BWP (Botswanan Pula)</option>
+                   <option> BYN (Belarusian Ruble)</option>
+                   <option> BZD (Belize Dollar)</option>
+                   <option> CAD (Canadian Dollar)</option>
+                   <option> CDF (Congolese Franc)</option>
+                   <option> CHF (Swiss Franc)</option>
+                   <option> CLF (Chilean Unit of Account (UF))</option>
+                   <option> CLP (Chilean Peso)</option>
+                   <option> CNH (Chinese Yuan (Offshore))</option>
+                   <option> CNY (Chinese Yuan)</option>
+                   <option> COP (Colombian Peso)</option>
+                   <option> CRC (Costa Rican Colón)</option>
+                   <option> CUC (Cuban Convertible Peso)</option>
+                   <option> CUP (Cuban Peso)</option>
+                   <option> CVE (Cape Verdean Escudo)</option>
+                   <option> CZK (Czech Republic Koruna)</option>
+                   <option> DJF (Djiboutian Franc)</option>
+                   <option> DKK (Danish Krone)</option>
+                   <option> DOP (Dominican Peso)</option>
+                   <option> DZD (Algerian Dinar)</option>
+                   <option> EGP (Egyptian Pound)</option>
+                   <option> ERN (Eritrean Nakfa)</option>
+                   <option> ETB (Ethiopian Birr)</option>
+                   <option> EUR (Euro)</option>
+                   <option> FJD (Fijian Dollar)</option>
+                   <option> FKP (Falkland Islands Pound)</option>
+                   <option> GBP (British Pound Sterling)</option>
+                   <option> GEL (Georgian Lari)</option>
+                   <option> GGP (Guernsey Pound)</option>
+                   <option> GHS (Ghanaian Cedi)</option>
+                   <option> GIP (Gibraltar Pound)</option>
+                   <option> GMD (Gambian Dalasi)</option>
+                   <option> GNF (Guinean Franc)</option>
+                   <option> GTQ (Guatemalan Quetzal)</option>
+                   <option> GYD (Guyanaese Dollar)</option>
+                   <option> HKD (Hong Kong Dollar)</option>
+                   <option> HNL (Honduran Lempira)</option>
+                   <option> HRK (Croatian Kuna)</option>
+                   <option> HTG (Haitian Gourde)</option>
+                   <option> HUF (Hungarian Forint)</option>
+                   <option> IDR (Indonesian Rupiah)</option>
+                   <option> ILS (Israeli New Sheqel)</option>
+                   <option> IMP (Manx pound)</option>
+                   <option> INR (Indian Rupee)</option>
+                   <option> IQD (Iraqi Dinar)</option>
+                   <option> IRR (Iranian Rial)</option>
+                   <option> ISK (Icelandic Króna)</option>
+                   <option> JEP (Jersey Pound)</option>
+                   <option> JMD (Jamaican Dollar)</option>
+                   <option> JOD (Jordanian Dinar)</option>
+                   <option> JPY (Japanese Yen)</option>
+                   <option> KES (Kenyan Shilling)</option>
+                   <option> KGS (Kyrgystani Som)</option>
+                   <option> KHR (Cambodian Riel)</option>
+                   <option> KMF (Comorian Franc)</option>
+                   <option> KPW (North Korean Won)</option>
+                   <option> KRW (South Korean Won)</option>
+                   <option> KWD (Kuwaiti Dinar)</option>
+                   <option> KYD (Cayman Islands Dollar)</option>
+                   <option> KZT (Kazakhstani Tenge)</option>
+                   <option> LAK (Laotian Kip)</option>
+                   <option> LBP (Lebanese Pound)</option>
+                   <option> LKR (Sri Lankan Rupee)</option>
+                   <option> LRD (Liberian Dollar)</option>
+                   <option> LSL (Lesotho Loti)</option>
+                   <option> LYD (Libyan Dinar)</option>
+                   <option> MAD (Moroccan Dirham)</option>
+                   <option> MDL (Moldovan Leu)</option>
+                   <option> MGA (Malagasy Ariary)</option>
+                   <option> MKD (Macedonian Denar)</option>
+                   <option> MMK (Myanmar Kyat)</option>
+                   <option> MNT (Mongolian Tugrik)</option>
+                   <option> MOP (Macanese Pataca)</option>
+                   <option> MRU (Mauritanian Ouguiya (pre-2018))</option>
+                   <option> MUR (Mauritian Rupee)</option>
+                   <option> MVR (Maldivian Rufiyaa)</option>
+                   <option> MWK (Malawian Kwacha)</option>
+                   <option> MXN (Mexican Peso)</option>
+                   <option> MYR (Malaysian Ringgit)</option>
+                   <option> MZN (Mozambican Metical)</option>
+                   <option> NAD (Namibian Dollar)</option>
+                   <option> NGN (Nigerian Naira)</option>
+                   <option> NIO (Nicaraguan Córdoba)</option>
+                   <option> NOK (Norwegian Krone)</option>
+                   <option> NPR (Nepalese Rupee)</option>
+                   <option> NZD (New Zealand Dollar)</option>
+                   <option> OMR (Omani Rial)</option>
+                   <option> PAB (Panamanian Balboa)</option>
+                   <option> PEN (Peruvian Sol)</option>
+                   <option> PGK (Papua New Guinean Kina)</option>
+                   <option> PHP (Philippine Peso)</option>
+                   <option> PKR (Pakistani Rupee)</option>
+                   <option> PLN (Polish Zloty)</option>
+                   <option> PYG (Paraguayan Guarani)</option>
+                   <option> QAR (Qatari Rial)</option>
+                   <option> RON (Romanian Leu)</option>
+                   <option> RSD (Serbian Dinar)</option>
+                   <option> RUB (Russian Ruble)</option>
+                   <option> RWF (Rwandan Franc)</option>
+                   <option> SAR (Saudi Riyal)</option>
+                   <option> SBD (Solomon Islands Dollar)</option>
+                   <option> SCR (Seychellois Rupee)</option>
+                   <option> SDG (Sudanese Pound)</option>
+                   <option> SEK (Swedish Krona)</option>
+                   <option> SGD (Singapore Dollar)</option>
+                   <option> SHP (Saint Helena Pound)</option>
+                   <option> SLL (Sierra Leonean Leone)</option>
+                   <option> SOS (Somali Shilling)</option>
+                   <option> SRD (Surinamese Dollar)</option>
+                   <option> SSP (South Sudanese Pound)</option>
+                   <option> STN (São Tomé and Príncipe Dobra (pre-2018))</option>
+                   <option> SVC (Salvadoran Colón)</option>
+                   <option> SYP (Syrian Pound)</option>
+                   <option> SZL (Swazi Lilangeni)</option>
+                   <option> THB (Thai Baht)</option>
+                   <option> TJS (Tajikistani Somoni)</option>
+                   <option> TMT (Turkmenistani Manat)</option>
+                   <option> TND (Tunisian Dinar)</option>
+                   <option> TOP (Tongan Pa'anga)</option>
+                   <option> TRY (Turkish Lira)</option>
+                   <option> TTD (Trinidad and Tobago Dollar)</option>
+                   <option> TWD (New Taiwan Dollar)</option>
+                   <option> TZS (Tanzanian Shilling</option>)
+                   <option> UAH (Ukrainian Hryvnia)</option>
+                   <option> UGX (Ugandan Shilling)</option>
+                   <option> USD (United States Dollar)</option>
+                   <option> UYU (Uruguayan Peso)</option>
+                   <option> UZS (Uzbekistan Som)</option>
+                   <option> VES (Venezuelan Bolívar Soberano)</option>
+                   <option> VND (Vietnamese Dong)</option>
+                   <option> VUV (Vanuatu Vatu)</option>
+                   <option> WST (Samoan Tala)</option>
+                   <option> XAF (Central African CFA Franc)</option>
+                   <option> XCD (East Caribbean Dollar)</option>
+                   <option> XDR (Special Drawing Rights)</option>
+                   <option> XOF (West African CFA Franc)</option>
+                   <option> XPF (CFP Franc)</option>
+                   <option> YER (Yemeni Rial)</option>
+                   <option> ZAR (South African Rand)</option>
+                   <option> ZMW (Zambian Kwacha)</option>
+                   <option> ZWL (Zimbabwean Dollar)</option>
+                </select>
+                </div>
+                <div class="inputerDivs">
+                <label for="toCurrency">The Currency Type TO :- </label>
+                <select id="selcets2">
+                    <!-- <option>None Input</option> -->
+                   <option> AED (United Arab Emirates Dirham)</option>
+                   <option> AFN (Afghan Afghani)</option>
+                   <option> ALL (Albanian Lek)</option>
+                   <option> AMD (Armenian Dram)</option>
+                   <option> ANG (Netherlands Antillean Guilder)</option>
+                   <option> AOA (Angolan Kwanza)</option>
+                   <option> ARS (Argentine Peso)</option>
+                   <option> AUD (Australian Dollar)</option>
+                   <option> AWG (Aruban Florin)</option>
+                   <option> AZN (Azerbaijani Manat)</option>
+                   <option> BAM (Bosnia-Herzegovina Convertible Mark)</option>
+                   <option> BBD (Barbadian Dollar)</option>
+                   <option> BDT (Bangladeshi Taka)</option>
+                   <option> BGN (Bulgarian Lev)</option>
+                   <option> BHD (Bahraini Dinar)</option>
+                   <option> BIF (Burundian Franc)</option>
+                   <option> BMD (Bermudan Dollar)</option>
+                   <option> BND (Brunei Dollar)</option>
+                   <option> BOB (Bolivian Boliviano)</option>
+                   <option> BRL (Brazilian Real)</option>
+                   <option> BSD (Bahamian Dollar)</option>
+                   <option> BTC (Bitcoin)</option>
+                   <option> BTN (Bhutanese Ngultrum)</option>
+                   <option> BWP (Botswanan Pula)</option>
+                   <option> BYN (Belarusian Ruble)</option>
+                   <option> BZD (Belize Dollar)</option>
+                   <option> CAD (Canadian Dollar)</option>
+                   <option> CDF (Congolese Franc)</option>
+                   <option> CHF (Swiss Franc)</option>
+                   <option> CLF (Chilean Unit of Account (UF))</option>
+                   <option> CLP (Chilean Peso)</option>
+                   <option> CNH (Chinese Yuan (Offshore))</option>
+                   <option> CNY (Chinese Yuan)</option>
+                   <option> COP (Colombian Peso)</option>
+                   <option> CRC (Costa Rican Colón)</option>
+                   <option> CUC (Cuban Convertible Peso)</option>
+                   <option> CUP (Cuban Peso)</option>
+                   <option> CVE (Cape Verdean Escudo)</option>
+                   <option> CZK (Czech Republic Koruna)</option>
+                   <option> DJF (Djiboutian Franc)</option>
+                   <option> DKK (Danish Krone)</option>
+                   <option> DOP (Dominican Peso)</option>
+                   <option> DZD (Algerian Dinar)</option>
+                   <option> EGP (Egyptian Pound)</option>
+                   <option> ERN (Eritrean Nakfa)</option>
+                   <option> ETB (Ethiopian Birr)</option>
+                   <option> EUR (Euro)</option>
+                   <option> FJD (Fijian Dollar)</option>
+                   <option> FKP (Falkland Islands Pound)</option>
+                   <option> GBP (British Pound Sterling)</option>
+                   <option> GEL (Georgian Lari)</option>
+                   <option> GGP (Guernsey Pound)</option>
+                   <option> GHS (Ghanaian Cedi)</option>
+                   <option> GIP (Gibraltar Pound)</option>
+                   <option> GMD (Gambian Dalasi)</option>
+                   <option> GNF (Guinean Franc)</option>
+                   <option> GTQ (Guatemalan Quetzal)</option>
+                   <option> GYD (Guyanaese Dollar)</option>
+                   <option> HKD (Hong Kong Dollar)</option>
+                   <option> HNL (Honduran Lempira)</option>
+                   <option> HRK (Croatian Kuna)</option>
+                   <option> HTG (Haitian Gourde)</option>
+                   <option> HUF (Hungarian Forint)</option>
+                   <option> IDR (Indonesian Rupiah)</option>
+                   <option> ILS (Israeli New Sheqel)</option>
+                   <option> IMP (Manx pound)</option>
+                   <option> INR (Indian Rupee)</option>
+                   <option> IQD (Iraqi Dinar)</option>
+                   <option> IRR (Iranian Rial)</option>
+                   <option> ISK (Icelandic Króna)</option>
+                   <option> JEP (Jersey Pound)</option>
+                   <option> JMD (Jamaican Dollar)</option>
+                   <option> JOD (Jordanian Dinar)</option>
+                   <option> JPY (Japanese Yen)</option>
+                   <option> KES (Kenyan Shilling)</option>
+                   <option> KGS (Kyrgystani Som)</option>
+                   <option> KHR (Cambodian Riel)</option>
+                   <option> KMF (Comorian Franc)</option>
+                   <option> KPW (North Korean Won)</option>
+                   <option> KRW (South Korean Won)</option>
+                   <option> KWD (Kuwaiti Dinar)</option>
+                   <option> KYD (Cayman Islands Dollar)</option>
+                   <option> KZT (Kazakhstani Tenge)</option>
+                   <option> LAK (Laotian Kip)</option>
+                   <option> LBP (Lebanese Pound)</option>
+                   <option> LKR (Sri Lankan Rupee)</option>
+                   <option> LRD (Liberian Dollar)</option>
+                   <option> LSL (Lesotho Loti)</option>
+                   <option> LYD (Libyan Dinar)</option>
+                   <option> MAD (Moroccan Dirham)</option>
+                   <option> MDL (Moldovan Leu)</option>
+                   <option> MGA (Malagasy Ariary)</option>
+                   <option> MKD (Macedonian Denar)</option>
+                   <option> MMK (Myanmar Kyat)</option>
+                   <option> MNT (Mongolian Tugrik)</option>
+                   <option> MOP (Macanese Pataca)</option>
+                   <option> MRU (Mauritanian Ouguiya (pre-2018))</option>
+                   <option> MUR (Mauritian Rupee)</option>
+                   <option> MVR (Maldivian Rufiyaa)</option>
+                   <option> MWK (Malawian Kwacha)</option>
+                   <option> MXN (Mexican Peso)</option>
+                   <option> MYR (Malaysian Ringgit)</option>
+                   <option> MZN (Mozambican Metical)</option>
+                   <option> NAD (Namibian Dollar)</option>
+                   <option> NGN (Nigerian Naira)</option>
+                   <option> NIO (Nicaraguan Córdoba)</option>
+                   <option> NOK (Norwegian Krone)</option>
+                   <option> NPR (Nepalese Rupee)</option>
+                   <option> NZD (New Zealand Dollar)</option>
+                   <option> OMR (Omani Rial)</option>
+                   <option> PAB (Panamanian Balboa)</option>
+                   <option> PEN (Peruvian Sol)</option>
+                   <option> PGK (Papua New Guinean Kina)</option>
+                   <option> PHP (Philippine Peso)</option>
+                   <option> PKR (Pakistani Rupee)</option>
+                   <option> PLN (Polish Zloty)</option>
+                   <option> PYG (Paraguayan Guarani)</option>
+                   <option> QAR (Qatari Rial)</option>
+                   <option> RON (Romanian Leu)</option>
+                   <option> RSD (Serbian Dinar)</option>
+                   <option> RUB (Russian Ruble)</option>
+                   <option> RWF (Rwandan Franc)</option>
+                   <option> SAR (Saudi Riyal)</option>
+                   <option> SBD (Solomon Islands Dollar)</option>
+                   <option> SCR (Seychellois Rupee)</option>
+                   <option> SDG (Sudanese Pound)</option>
+                   <option> SEK (Swedish Krona)</option>
+                   <option> SGD (Singapore Dollar)</option>
+                   <option> SHP (Saint Helena Pound)</option>
+                   <option> SLL (Sierra Leonean Leone)</option>
+                   <option> SOS (Somali Shilling)</option>
+                   <option> SRD (Surinamese Dollar)</option>
+                   <option> SSP (South Sudanese Pound)</option>
+                   <option> STN (São Tomé and Príncipe Dobra (pre-2018))</option>
+                   <option> SVC (Salvadoran Colón)</option>
+                   <option> SYP (Syrian Pound)</option>
+                   <option> SZL (Swazi Lilangeni)</option>
+                   <option> THB (Thai Baht)</option>
+                   <option> TJS (Tajikistani Somoni)</option>
+                   <option> TMT (Turkmenistani Manat)</option>
+                   <option> TND (Tunisian Dinar)</option>
+                   <option> TOP (Tongan Pa'anga)</option>
+                   <option> TRY (Turkish Lira)</option>
+                   <option> TTD (Trinidad and Tobago Dollar)</option>
+                   <option> TWD (New Taiwan Dollar)</option>
+                   <option> TZS (Tanzanian Shilling</option>)
+                   <option> UAH (Ukrainian Hryvnia)</option>
+                   <option> UGX (Ugandan Shilling)</option>
+                   <option> USD (United States Dollar)</option>
+                   <option> UYU (Uruguayan Peso)</option>
+                   <option> UZS (Uzbekistan Som)</option>
+                   <option> VES (Venezuelan Bolívar Soberano)</option>
+                   <option> VND (Vietnamese Dong)</option>
+                   <option> VUV (Vanuatu Vatu)</option>
+                   <option> WST (Samoan Tala)</option>
+                   <option> XAF (Central African CFA Franc)</option>
+                   <option> XCD (East Caribbean Dollar)</option>
+                   <option> XDR (Special Drawing Rights)</option>
+                   <option> XOF (West African CFA Franc)</option>
+                   <option> XPF (CFP Franc)</option>
+                   <option> YER (Yemeni Rial)</option>
+                   <option> ZAR (South African Rand)</option>
+                   <option> ZMW (Zambian Kwacha)</option>
+                   <option> ZWL (Zimbabwean Dollar)</option>
+                </select>
+                </div>
+                <div class="inputerDivs">
+                <label for="amount">The Currency Amount :- </label>
+                <input type="number" id="amount" >
+                </div>
+                <input type="submit" value="Converter" id="goBtn">
+            </div>
+            <div>
+                <h1  class="result"></h1>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener("change",()=>{
+      const apiKey = "899d14130b-9a92bdc3a7-rypvyq", 
+                fromCurrency = document.getElementById("selcets").value, 
+                queryVAlFrom = fromCurrency.substring(0, 3),
+                toCurrency = document.getElementById("selcets2").value, 
+                queryVAlTo = toCurrency.substring(0, 3),
+                amount = document.getElementById("amount").value,
+                url = `https://api.fastforex.io/convert?from=${queryVAlFrom}&to=${queryVAlTo}&amount=${amount}&api_key=${apiKey}`;
+
+document.getElementById("goBtn").addEventListener("click",()=>{
+      fetch(url)
+       .then(res=>res.json())
+       .then(data=>{
+        document.querySelector(".result").innerHTML=`${amount} ${queryVAlFrom} equel to ${data.result.rate*amount} ${queryVAlTo}`;
+       })
+    setTimeout(() => {
+        location.reload();
+    }, 5000);
+
+}) 
+    })
+    </script>
+</body>
+</html>

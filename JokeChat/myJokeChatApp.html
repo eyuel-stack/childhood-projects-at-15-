@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joke Chat App</title>
+  <style>
+ body {
+      font-family: 'Times New Roman', Times, serif;
+      margin: 0;
+      padding: 0;
+      background:url('DarkJPJ.jpg');
+   background-repeat: no-repeat;
+   background-size: cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .loader-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9999;
+      color: white;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    } input[type="submit"],
+    input[type="text"],
+    textarea {
+      padding: 8px;
+      border: 2px solid black;
+      border-radius: 0.5rem;
+      font-size: 18px;
+      font-weight: 100;
+      letter-spacing: 2px;
+      background-color: floralwhite;
+    }
+     input[type="submit"] {
+      color: black;
+      background-color: white;
+      text-shadow: 0 0 0 #333;
+      transform: translateX(7px);
+      position: absolute;
+      text-align: left;
+      width: 35%;
+    } input[type="text"] {
+      color: transparent;
+      background-color: white;
+
+      text-shadow: 0 0 0 #333;
+      transform: translateX(7px);
+      position: absolute;
+      width: 35%;
+    }
+
+    #btn {
+      padding: 1rem;
+      border-radius: 0.5rem;
+      background-color:green;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      cursor: pointer;
+      position: absolute;
+      margin-top: 280px;
+    }#que{
+      margin-top:105px ;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+<legend id="leg" style="color:aliceblue;">setBy:-Eyuel Liyew <br>On April 27, 2015 E.C</legend>
+<h1 id="ho" style="margin-bottom: 105px;"><span id="span" style="text-align: center;color: crimson;font-weight: 900;font-size: 30px;">Joke Chat App </span>  <button id="btntwo" style="font-weight: 900;font-size: 22px;margin-left: 50px;">🔃</button> </h1>
+
+<input id="inp1" type="submit" value="Hello Eyuel Please tell me about....">
+  <input id="inp2" style="color:white;" type="text" oninput="input()"  onkeypress="myp()">
+  <br>
+  <textarea id="que" cols="30" rows="2"  placeholder="What is your question ? "></textarea>    
+  <br>
+  <button id="btn" style='filter:grayscale(0.7);cursor:not-allowed;' onclick="showAlert()">Click for answer</button>
+
+  <div class="loader-container" id="answ">
+    <p id="lodtxt" style="font-size: 170%;">The answer is definitely this:- </p>
+    <h2 id="ans"></h2>
+    <button onclick="location.reload()" style="padding: 8px;background-color: dodgerblue;color: honeydew;border-radius: 5px;font-weight: 900;font-size: 18px;">Okay,Try again for other qeution</button>
+  </div>
+
+
+
+<!-- Javascript part -->
+   <script>
+
+const button = document.getElementById("btntwo");
+let text = "Joke Chat App";
+
+button.addEventListener("click", function() {
+  if (text === "Joke Chat App") {
+    text = "Amazing and real Chat App";
+    document.getElementById('span').style.color='dodgerblue';
+
+  } else {
+    text = "Joke Chat App";
+    document.getElementById('span').style.color='crimson';
+  }
+  document.getElementById('span').innerHTML = text;
+});
+
+    const ip1=document.getElementById('inp1');
+    const ip2=document.getElementById('inp2');
+    myp=()=>{
+      ip2.style.transform+='translateX(7px)';
+      ip2.style.border='none';
+      ip2.style.outline='none';
+     
+     
+
+      document.addEventListener("keydown", function(event) {
+        if (event.key === "Backspace") {
+          ip2.style.transform+='translateX(-0.5px)';
+        }
+      });
+    };
+    document.getElementById('btn').disabled=true;
+            
+            input=()=>{
+                      document.getElementById('btn').disabled=false;
+                      document.getElementById('btn').style.filter='none';
+                      document.getElementById('btn').style.cursor='pointer';
+
+                     }
+
+    function showAlert() {
+      var userInput = document.getElementById("inp2").value;
+      document.getElementById('ans').innerHTML=userInput;
+      document.getElementById('answ').style.display='flex';
+      ip1.style.display='none';
+      ip2.style.display='none';
+      document.getElementById('que').style.display='none';
+      document.getElementById('btn').style.display='none';
+      document.getElementById('leg').style.display='none';
+      document.getElementById('ho').style.display='none';
+    }
+   
+   
+  </script>
+</body>
+</html>

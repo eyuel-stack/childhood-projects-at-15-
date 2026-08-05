@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Periodic table</title>
+    <style>
+        *{
+            box-sizing: border-box;
+            padding:0;
+            margin: 0;
+        }
+        body{
+            height:100vh;
+        }
+.alkali{
+    cursor: pointer;
+
+    display: inline-flex;
+    flex-wrap: wrap;
+    width: 50px;
+    height: 100px;
+}
+.alkali #input-ai:nth-child(1){
+    background-color: rgb(217, 44, 44);
+}
+.alkali #input-ai{
+    background-color: forestgreen;
+}
+.alkali #input-ai{
+    cursor: pointer;
+    width: 100%;
+    height:50px !important;
+    font-size: 18px;
+}
+.alkaliearth{
+    margin-top: 50px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    width: 50px;
+    height: 100px;
+    position: absolute;
+}
+#input-ae{
+    background-color: yellow;
+}
+#input-ae{
+    width: 100%;
+    height:50px !important;
+    cursor: pointer;
+    font-size: 18px;
+}
+#input-tran:nth-child(21),#input-tran:nth-child(31){
+    background-color: rgb(158, 69, 114);
+}
+#input-tran{
+    cursor: pointer;
+    background-color: lightskyblue;
+}
+.transition{
+    margin-top: 150px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    width: 500px;
+    height: 100px;
+    position: absolute;
+    margin-left: 50px;
+
+}
+#input-tran{
+    width: 50px;
+    height:50px;
+    cursor: pointer;
+    font-size: 18px;  
+}
+.others{
+    margin-top: 50px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    width: 250px;
+    height: 100px;
+    position: absolute;
+    margin-left: 550px;
+}
+#input-other{
+    width: 50px;
+    height:50px;
+    cursor: pointer;
+    font-size: 18px;  
+}
+.nobles{
+    cursor: pointer;
+    margin-top: 0px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    width: 50px;
+    height: 100px;
+    position: absolute;
+    margin-left: 800px;
+}
+#input-no{
+    width: 50px;
+    height:50px;
+    cursor: pointer;
+    font-size: 18px;  
+}
+.rares{
+    margin-left: 150px;
+    cursor: pointer;
+    width: 800px;
+    margin-top: 300px;
+    position: absolute;
+}#input-rar{
+    width: 50px;
+    cursor: pointer;
+    height:50px;
+    font-size: 18px;  
+    margin-left: 0px;
+}.def{
+    margin-top:300px ;
+    position: absolute;
+    font-weight: 900;
+    font-size: 20px;
+}
+.legend{
+margin-top: 0px;
+    cursor:not-allowed;
+margin-left: 200px;
+}
+.leg{
+    margin-top: 0px;
+margin-left: 20px;
+}
+
+    </style>
+</head>
+<body>
+    <div style="margin-top: 0px;">
+    <legend>Set by:-Eyuel Liyew</legend>
+    <legend>In 24/07/2015 E.c</legend>
+    <h2 style="text-decoration: wavy;text-align: center;text-decoration: underline;">Periodic Table</h2>
+    </div>
+    <div class="continer">
+        <div style="display: flex;margin-top: 20px;">
+<div class="legend" style="border-right: 2px  dotted dodgerblue;width: 100%;">
+    <button style="width: 1em;height: 1em;background-color: forestgreen;"> </button> Alkali Metals           <br>
+    <button style="width: 1em;height: 1em;background-color:yellow"> </button> Alkali Earth Metals <br>
+    <button style="width: 1em;height: 1em;background-color:lightskyblue;"> </button> Trnsition metals      <br>
+    <button style="width: 1em;height: 1em;background-color: rgb(158, 69, 114);"> </button> Rare earth metals    <br>
+  </div>
+  <div class="leg">
+    <button style="width: 1em;height: 1em;background-color: rgb(217, 44, 44);"> </button>  Non-metals <br>
+    <button style="width: 1em;height: 1em;background-color: lightgreen;"> </button>  Noble gases<br>
+    <button style="width: 1em;height: 1em;background-color: rgb(174, 126, 38);"> </button>  Other Metals<br>
+    <button style="width: 1em;height: 1em;background-color: wheat;"> </button>  Metalloids
+  </div></div>
+        <div class="alkali">
+<button id="input-ai" onclick="Hydrogen()" ondblclick="Hydrogen2()">  H</button>
+<button id="input-ai" ondblclick="li2()" onclick="li()">  Li</button>
+<button id="input-ai" ondblclick="na2()" onclick="na()">  Na</button>
+<button id="input-ai" ondblclick="k2()" onclick="k()">  K </button>
+<button id="input-ai" ondblclick="rb2()" onclick="rb()">  Rb</button>
+<button id="input-ai" ondblclick="cs2()" onclick="cs()">  Cs</button>
+<button id="input-ai" ondblclick="fr2()" onclick="fr()">  Fr</button>
+        </div>
+        <div class="alkaliearth">
+<button id="input-ae" onclick="be()">Be</button>
+<button id="input-ae" onclick="mg()">Mg</button>
+<button id="input-ae" onclick="ca()">Ca</button>
+<button id="input-ae" onclick="sr()">Sr</button>
+<button id="input-ae" onclick="ba()">Ba</button>
+<button id="input-ae" onclick="ra()">Ra</button>
+
+        </div>
+        <div class="transition">
+<button id="input-tran" onclick="sc()">Sc</button>
+<button id="input-tran" onclick="ti()">Ti</button>
+<button id="input-tran" onclick="v()">V</button>
+<button id="input-tran" onclick="cr()">Cr</button>
+<button id="input-tran" onclick="mn()">Mn</button>
+<button id="input-tran" onclick="fe()">Fe</button>
+<button id="input-tran" onclick="co()">Co</button>
+<button id="input-tran" onclick="ni()">Ni</button>
+<button id="input-tran" onclick="cu()">Cu</button>
+<button id="input-tran" onclick="zn()">Zn</button>
+<button id="input-tran" onclick="y()">Y</button>
+<button id="input-tran" onclick="zr()">Zr</button>
+<button id="input-tran" onclick="nb()">Nb</button>
+<button id="input-tran" onclick="mo()">Mo</button>
+<button id="input-tran" onclick="tc()">Tc</button>
+<button id="input-tran" onclick="ru()">Ru</button>
+<button id="input-tran" onclick="rh()">Rh</button>
+<button id="input-tran" onclick="pd()">Pd</button>
+<button id="input-tran" onclick="ag()">Ag</button>
+<button id="input-tran" onclick="cd()">Cd</button>
+<button id="input-tran" onclick="la()">La</button>
+<button id="input-tran" onclick="hf()">Hf</button>
+<button id="input-tran" onclick="ta()">Ta</button>
+<button id="input-tran" onclick="w()">W</button>
+<button id="input-tran" onclick="re()">Re</button>
+<button id="input-tran" onclick="os()">Os</button>
+<button id="input-tran" onclick="ir()">Ir</button>
+<button id="input-tran" onclick="pt()">Pt</button>
+<button id="input-tran" onclick="au()">Au</button>
+<button id="input-tran" onclick="hg()">Hg</button>
+<button id="input-tran" onclick="ac()">Ac</button>
+<button id="input-tran" onclick="rf()">Rf</button>
+<button id="input-tran" onclick="db()">Db</button>
+<button id="input-tran" onclick="sg()">Sg</button>
+<button id="input-tran" onclick="bh()">Bh</button>
+<button id="input-tran" onclick="hs()">Hs</button>
+<button id="input-tran" onclick="mt()">Mt</button>
+<button id="input-tran" onclick="uun()">Uun</button>
+<button id="input-tran" onclick="unn()">Uun</button>
+<button id="input-tran" onclick="uub()">Uub</button>
+        </div>
+
+
+
+        <div class="others">
+<button id="input-other" class="meta" onclick="b()">B</button>
+<button id="input-other" class="red" onclick="c()">C</button>
+<button id="input-other"  class="red" onclick="n()" >N</button>
+<button id="input-other"  class="red" onclick="o()">O</button>
+<button id="input-other"  class="red" onclick="f()">F</button>
+<button id="input-other" class="or" onclick="al()">Al</button>
+<button id="input-other" class="meta" onclick="si()">Si</button>
+<button id="input-other"  class="red" onclick="p()">P</button>
+<button id="input-other"  class="red" onclick="s()">S</button>
+<button id="input-other"  class="red" onclick="cl()">Cl</button>
+<button id="input-other" class="or" onclick="ga()">Ga</button>
+<button id="input-other" class="meta" onclick="ge()">Ge</button>
+<button id="input-other" class="meta" onclick="as()">As</button>
+<button id="input-other"  class="red" onclick="se()">Se</button>
+<button id="input-other"  class="red" onclick="br()">Br</button>
+<button id="input-other" class="or" onclick="no()">In</button>
+<button id="input-other" class="or" onclick="sn()">Sn</button>
+<button id="input-other" class="meta" onclick="sb()">Sb</button>
+<button id="input-other" class="meta" onclick="te()">Te</button>
+<button id="input-other"  class="red" onclick="i()">I</button>
+<button id="input-other" class="or" onclick="ti()">Tl</button>
+<button id="input-other" class="or" onclick="pd()">Pd</button>
+<button id="input-other" class="or" onclick="bi()">Bi</button>
+<button id="input-other" class="meta" onclick="po()">Po</button>
+<button id="input-other"  class="red" onclick="at()">At</button>
+<style>
+    .or{
+        background-color: rgb(174, 126, 38);
+    }
+.meta{
+    background-color: wheat;
+}
+.red{
+    background-color:rgb(217, 44, 44);
+}
+</style>
+        </div>
+        <div class="nobles">
+<button id="input-no" onclick="he()">  He</button>
+<button id="input-no" onclick="ne()">  Ne</button>
+<button id="input-no" onclick="ar()">  Ar</button>
+<button id="input-no" onclick="kr()">  Kr </button>
+<button id="input-no" onclick="xe()">  Xe</button>
+<button id="input-no" onclick="rn()">  Rn</button>
+        </div>
+
+
+        <div class="info" id="inf" style="width: 100;height: auto; margin-left: 915px;color: black; margin-top: none;border: 2px solid saddlebrown;transition: 0.34s;">
+        <h2 style="font-size: 22px;padding: 12px;cursor: pointer;" onclick="reset()" >;-)</h2><h1 style="text-align: center;"> Definition</h1>
+        <div id="info" style="margin-left: 20px;">
+
+        </div>
+        </div>
+
+        <style>
+            #input-no{
+                background-color: lightgreen;
+            }
+        </style>
+        <div class="def">
+            ✳Lanthanides <br>
+            <span style="margin-top: 100px;">
+            ✳Actinides</span>
+        </div>
+        <div class="rares" style="position:absolute;">
+            
+            <button id="input-rar" onclick="ce()">Ce</button>
+            <button id="input-rar" onclick="pr()">Pr</button>
+            <button id="input-rar" onclick="nd()">Nd</button>
+            <button id="input-rar" onclick="pm()">Pm</button>
+            <button id="input-rar" onclick="sm()">Sm</button>
+            <button id="input-rar" onclick="eu()">Eu</button>
+            <button id="input-rar" onclick="gd()">Gd</button>
+            <button id="input-rar" onclick="tb()">Tb</button>
+            <button id="input-rar" onclick="dy()">Dy</button>
+            <button id="input-rar" onclick="ho()">Ho</button>
+            <button id="input-rar" onclick="er()">Er</button>
+            <button id="input-rar" onclick="tm()">Tm</button>
+            <button id="input-rar" onclick="yb()">Yb</button>
+            <button id="input-rar" onclick="lu()">Lu</button>
+            <button id="input-rar" onclick="th()">Th</button>
+            <button id="input-rar" onclick="pa()">Pa</button>
+            <button id="input-rar" onclick="u()">U</button>
+            <button id="input-rar" onclick="np()">Np</button>
+            <button id="input-rar" onclick="pu()">Pu</button>
+            <button id="input-rar" onclick="am()">Am</button>
+            <button id="input-rar" onclick="cm()">Cm</button>
+            <button id="input-rar" onclick="bk()">Bk</button>
+            <button id="input-rar" onclick="cf()">Cf</button>
+            <button id="input-rar" onclick="es()">Es</button>
+            <button id="input-rar" onclick="fm()">Fm</button>
+            <button id="input-rar" onclick="md()">Md</button>
+            <button id="input-rar" onclick="no()">No</button>
+            <button id="input-rar" onclick="lr()">Lr</button>
+             <style>
+                #input-rar{
+                    background-color: rgb(158, 69, 114);
+                }
+             </style>
+        </div>
+
+        
+         
+    </div>
+
+
+<script>
+    function reset(){
+document.getElementById('info').innerHTML=' ';
+
+    }
+ function Hydrogen(){
+                     let info=['H','Hydrogen','Atomic number:-1','relative atomic mass=1.0079','Group:IA(1)','Period:-1'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+ }function Hydrogen2(){
+document.getElementById('info').innerHTML=' ';
+
+ }
+
+
+ function li(){
+                     let info=['Li','Lithium','Atomic number:-3','relative atomic mass=6.941','Group:IA(1)','Period:-2'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+ }function li2(){
+document.getElementById('info').innerHTML=' ';
+
+ }
+
+
+ function na(){
+                     let info=['Na','Sodium','Atomic number:-11','relative atomic mass=22.99','Group:IA(1)','Period:-3'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+ }function na2(){
+document.getElementById('info').innerHTML=' ';
+
+ }
+
+
+ function k(){
+                     let info=['K','Potassium','Atomic number:-19','relative atomic mass=39.098','Group:IA(1)','Period:-4'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+ }function K2(){
+document.getElementById('info').innerHTML=' ';
+
+ }
+
+
+ function rb(){
+                     let info=['Rb','Rubidium','Atomic number:-37','relative atomic mass=85.458','Group:IA(1)','Period:-5'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+ }function rb2(){
+document.getElementById('info').innerHTML=' ';
+
+ }
+
+ function cs(){
+                     let info=['Cs','Cesium','Atomic number:-55','relative atomic mass=132.91','Group:IA(1)','Period:-6'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+ }function cs2(){
+document.getElementById('info').innerHTML=' ';
+
+ }
+
+ function fr(){
+                     let info=['Fr','Francium','Atomic number:-87','relative atomic mass=(223)','Group:IA(1)','Period:-7'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+ }function fr2(){
+document.getElementById('info').innerHTML=' ';
+
+ }
+
+// it is nobless gass
+
+ function he(){
+    let info=['He','Helium','Atomic number:-2','relative atomic mass=4.003','Group:VIIIA(8)','Period:-1'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+ }function ar(){
+    let info=['Ar','Argun','Atomic number:-18','relative atomic mass=39.95','Group:VIIIA(8)','Period:-2'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+ }function ne(){
+    let info=['Ne','Neon','Atomic number:-10','relative atomic mass=20.18','Group:VIIIA(8)','Period:-3'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+ }function kr(){
+    let info=['Kr','Krypton','Atomic number:-36','relative atomic mass=83.80','Group:VIIIA(8)','Period:-4'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+ }function xe(){
+    let info=['Xe','Xenon','Atomic number:-54','relative atomic mass=131.30','Group:VIIIA(8)','Period:-5'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+ }function rn(){
+    let info=['Rn','Radon','Atomic number:-86','relative atomic mass=(222)','Group:VIIIA(8)','Period:-6'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+ }
+
+//  it is alikali erth metal
+
+function be(){
+    let info=['Be','Beryllium','Atomic number:-4','relative atomic mass=9.01','Group:VII(2)','Period:-2'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function mg(){
+    let info=['Mg','Magnism','Atomic number:-12','relative atomic mass=24.31','Group:VII(2)','Period:-3'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function ca(){
+    let info=['Ca','Calcium','Atomic number:-20','relative atomic mass=40.08','Group:VII(2)','Period:-4'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function sr(){
+    let info=['Sr','Stronthum','Atomic number:-38','relative atomic mass=87.62','Group:VII(2)','Period:-5'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function ba(){
+    let info=['Ba','Barium','Atomic number:-56','relative atomic mass=137.33','Group:VII(2)','Period:-6'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function ra(){
+    let info=['Ra','Radium','Atomic number:-88','relative atomic mass=226.03','Group:VII(2)','Period:-7'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}
+
+// it is other metals
+
+function al(){
+    let info=['Al','Aluminim','Atomic number:-13','relative atomic mass=26.96','Group:IIIA(3)','Period:-3'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function ga(){
+    let info=['Ga','Gallium','Atomic number:-31','relative atomic mass=69.72','Group:IIIA(3)','Period:-4'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function no(){
+    let info=['In','Indium','Atomic number:-49','relative atomic mass=114.82','Group:IIIA(3)','Period:-5'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function sn(){
+    let info=['Sn','Tin','Atomic number:-50','relative atomic mass=118.69','Group:IIIA(3)','Period:-5'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function ti(){
+    let info=['Ti','Thallium','Atomic number:-81','relative atomic mass=204.37','Group:IIIA(3)','Period:-6'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function pb(){
+    let info=['Al','Aluminim','Atomic number:-82','relative atomic mass=207.19','Group:IIIA(3)','Period:-6'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function bi(){
+    let info=['Al','Aluminim','Atomic number:-83','relative atomic mass=208.98','Group:IIIA(3)','Period:-6'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}
+
+
+// it is metalloids
+
+function b(){
+    let info=['B','Boron','Atomic number:-5','relative atomic mass=10.81','Group:IIIA(3)','Period:-2'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function si(){
+    let info=['Si','Silicon','Atomic number:-14','relative atomic mass=28.09','Group:IVA(4)','Period:-3'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function ge(){
+    let info=['Ge','Germanium','Atomic number:-32','relative atomic mass=72.59','Group:IVA(4)','Period:-4'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function sb(){
+    let info=['Sb','Antimony','Atomic number:-51','relative atomic mass=121.75','Group:VA(5)','Period:-5'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function as(){
+    let info=['As','Arsenic','Atomic number:-33','relative atomic mass=74.92','Group:VA(5)','Period:-4'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function te(){
+    let info=['Te','Tellurium','Atomic number:-52','relative atomic mass=127.60','Group:VIA(6)','Period:-5'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function po(){
+    let info=['Po','Polonium','Atomic number:-84','relative atomic mass=(209)','Group:VIA(6)','Period:-6'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}
+
+// it is non-metal
+
+function c() {
+    let info=['C','Carbon','Atomic number:-6','relative atomic mass=12.0096','Group:IVA(4)','Period:-2'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function n() {
+    let info=['N','Nitrogen','Atomic number:-7','relative atomic mass=14.01','Group:VA(4)','Period:-2'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function o() {
+    let info=['O','Oxygen','Atomic number:-8','relative atomic mass=15.999','Group:VIA(4)','Period:-2'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function f() {
+    let info=['F','Fluorine','Atomic number:-9','relative atomic mass=18.998','Group:VIIA(4)','Period:-2'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function p() {
+    let info=['P','Phospherus','Atomic number:-15','relative atomic mass=30.97','Group:VA(5)','Period:-3'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function s() {
+    let info=['S','Salphur','Atomic number:-16','relative atomic mass=32.06','Group:VIA(6)','Period:-3'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function cl() {
+    let info=['Cl','Chlorine','Atomic number:-17','relative atomic mass=35.45','Group:VIIA(7)','Period:-3'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function se() {
+    let info=['Se','Selenium','Atomic number:-34','relative atomic mass=78.96','Group:VIA(6)','Period:-4'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function br() {
+    let info=['Br','Bromine','Atomic number:-35','relative atomic mass=79.90','Group:VII(7)','Period:-4'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function i() {
+    let info=['I','Iodiun','Atomic number:-53','relative atomic mass=126.90','Group:VIIA(7)','Period:-5'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function at() {
+    let info=['At','Astatine','Atomic number:-85','relative atomic mass=(210)','Group:VIIA(7)','Period:-6'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}
+// it si a& l
+function la(){
+    let info=['La','Lanthanides','Atomic number:-57','relative atomic mass=136.91','Group:IIIB(3)','Period:-6'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function as(){
+    let info=['Ce','Actinides','Atomic number:-89','relative atomic mass=227.03','Group:IIIB(3)','Period:-7'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}
+// it is rare metals
+
+function ce(){
+    let info=['Ce','Cerium','Atomic number:-58','relative atomic mass=40.12',];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function pr(){
+    let info=['Pr','Praseodymium','Atomic number:-59','relative atomic mass=140.91'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function nd(){
+    let info=['Nd','Neodymium','Atomic number:-60','relative atomic mass=144.24'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function pm(){
+    let info=['Pm','Promethium','Atomic number:-61','relative atomic mass=(145)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function sm(){
+    let info=['Sm','samarium','Atomic number:-62','relative atomic mass=(145)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function eu(){
+    let info=['Eu','Europium','Atomic number:-63','relative atomic mass=151.96'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function gd(){
+    let info=['Gd','gadolinium','Atomic number:-64','relative atomic mass=157.25'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function tb(){
+    let info=['Tb','Terbium','Atomic number:-65','relative atomic mass=158.93'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function dy(){
+    let info=['Dy','Dysprosium','Atomic number:-66','relative atomic mass=162.50'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function ho(){
+    let info=['Ho','Holmium','Atomic number:-67','relative atomic mass=164.93'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function er(){
+    let info=['Er','Erbium','Atomic number:-68','relative atomic mass=167.26'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function tm(){
+    let info=['Tm','Thulium','Atomic number:-69','relative atomic mass=168.93'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function yb(){
+    let info=['Yb','Ytterbium','Atomic number:-70','relative atomic mass=168.93'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function lu(){
+    let info=['Lu','Lutetium','Atomic number:-71','relative atomic mass=174.97'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function th(){
+    let info=['Th','thorium','Atomic number:-90','relative atomic mass=(232.04)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function pa(){
+    let info=['Pa','protactinium','Atomic number:-91','relative atomic mass=(231.04)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function u(){
+    let info=['U','Unanium','Atomic number:-92','relative atomic mass=(238.03)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function np(){
+    let info=['Np','Neptunium','Atomic number:-93','relative atomic mass=(237.05))'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function pu(){
+    let info=['Pu','Plutonium','Atomic number:-94','relative atomic mass=(244)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function am(){
+    let info=['Am','	Americium','Atomic number:-95','relative atomic mass=(243)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function cm(){
+    let info=['Cm','Curium','Atomic number:-96','relative atomic mass=(247)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function bk(){
+    let info=['Bk','Berkelium','Atomic number:-97','relative atomic mass=(247)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function cf(){
+    let info=['Cf','Californium','Atomic number:-98','relative atomic mass=(251)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function es(){
+    let info=['Es','Einsteinium','Atomic number:-99','relative atomic mass=(252)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function fm(){
+    let info=['Fm','Fermium','Atomic number:-100','relative atomic mass=(257)',];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function md(){
+    let info=['Md','Mendelevium','Atomic number:-101','relative atomic mass=(260)',];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function no(){
+    let info=['No','Nobelium','Atomic number:-102','relative atomic mass=(259)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}function lr(){
+    let info=['Lr','Lawrencium','Atomic number:-103','relative atomic mass=(262)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+}
+
+
+
+// it is the transition  metlwals vom netnt
+
+   function sc(){
+    let info=['Sc','Scandium','Atomic number:-21','relative atomic mass=44.96'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function ti(){
+    let info=['Ti','Titanium','Atomic number:-22','relative atomic mass=47.90'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function v(){
+    let info=['V','Vanadium','Atomic number:-23','relative atomic mass=50.94'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function cr(){
+    let info=['Cr','Chromium','Atomic number:-24','relative atomic mass=51.996'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function mn(){
+    let info=['Mn','Manganese','Atomic number:-25','relative atomic mass=54.94'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function fe(){
+    let info=['Fe','Iron','Atomic number:-26','relative atomic mass=55.85'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function co(){
+    let info=['Co','Cobalt','Atomic number:-27','relative atomic mass=58.93'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function ni(){
+    let info=['Ni','Nikel','Atomic number:-28','relative atomic mass=58.70'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function cu(){
+    let info=['Cu','Cupper','Atomic number:-29','relative atomic mass=63.55'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function zn(){
+    let info=['Zn','Zinc','Atomic number:-30','relative atomic mass=65.37'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function y(){
+    let info=['Y','yttrium','Atomic number:-39','relative atomic mass=88.91'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function zr(){
+    let info=['Zr','Zirconium','Atomic number:-40','relative atomic mass=91.22'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function nb(){
+    let info=['Nb','Niobium','Atomic number:-41','relative atomic mass=92.91'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function mo(){
+    let info=['Mo','Molybdenum','Atomic number:-42','relative atomic mass=95.94'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function tc(){
+    let info=['Tc','Technetium','Atomic number:-43','relative atomic mass=(98)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function ru(){
+    let info=['Ru','Ruthenium','Atomic number:-44','relative atomic mass=(101.07)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function rh(){
+    let info=['Rh','Rhodium','Atomic number:-45','relative atomic mass=102.91'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function pd(){
+    let info=['pd','palladium','Atomic number:-46','relative atomic mass=106.40'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function ag(){
+    let info=['Ag','Silver','Atomic number:-47','relative atomic mass=107.87'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function cd(){
+    let info=['Cd','Cadmium','Atomic number:-48','relative atomic mass=112.47'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function hf(){
+    let info=['Hf','hafnium','Atomic number:-72','relative atomic mass=178.49'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function ta(){
+    let info=['Ta','Tantalum','Atomic number:-73','relative atomic mass=180.95'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function w(){
+    let info=['W','Tungsten','Atomic number:-74','relative atomic mass=183.85'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function re(){
+    let info=['Re','Rhenium','Atomic number:-75','relative atomic mass=186.21'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function os(){
+    let info=['Os','Osmium','Atomic number:-76','relative atomic mass=190.20'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function ir(){
+    let info=['Ir','Iridium','Atomic number:-77','relative atomic mass=192.22'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function pt(){
+    let info=['Pt','Platinum','Atomic number:-78','relative atomic mass=195.09'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function au(){
+    let info=['Au','Gold','Atomic number:-79','relative atomic mass=196.97'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function hg(){
+    let info=['Hg','Mercury','Atomic number:-80','relative atomic mass=200.59'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function rf(){
+    let info=['Rf','Rutherfordium','Atomic number:-104','relative atomic mass=(261)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function ha(){
+    let info=['Ha','Hahnium','Atomic number:-103','relative atomic mass=(262)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   } function sg(){
+    let info=['Sg','Seaborgium','Atomic number:-106','relative atomic mass=(266)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   }function bh(){
+    let info=['Bh','Bohrium','Atomic number:-107','relative atomic mass=(262)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   }function hs(){
+    let info=['Hs','Hassium','Atomic number:-108','relative atomic mass=(277)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   }function mt(){
+    let info=['Mt','meitnerium','Atomic number:-109','relative atomic mass=(268)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   }function uun(){
+    let info=['Uun','Ununennium (Theoretical element)','Atomic number:-110','relative atomic mass=(281)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   }function uun(){
+    let info=['Uun','Ununennium (Theoretical element)','Atomic number:-111','relative atomic mass=(272)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   }function uub(){
+    let info=['Uub','Ununbium','Atomic number:-112','relative atomic mass=(285)'];
+                     let no=' ';
+                     for (let y of info) {
+                        no+=y+'<br>';
+                     }document.getElementById('info').innerHTML=no;
+   }
+</script>
+
+</body>
+</html>
